@@ -335,7 +335,7 @@ After MarkItDown is reinstalled onto a Python that can start, the same run forge
 
 ## 1.0.0 (21 October 2026): first public release
 
-- One command per project from https://github.com/aalokshah-business/AskAi (`get.sh`, `get.ps1`), always the latest version; `askai upgrade` refreshes it; an agent prompt runs the command for you.
+- One command per project from https://github.com/dlabswork/AskAi (`get.sh`, `get.ps1`), always the latest version; `askai upgrade` refreshes it; an agent prompt runs the command for you.
 - Claude Code, Codex, Antigravity and Cursor on Windows, macOS, Linux and WSL, with evidence-based defaults and every optimiser on request (`--profile max`).
 - Project knowledge pack, model tiers and subagents for all four tools, project skills, reminder hooks that cost no tokens, handoff and resume.
 - In the terminal: `askai help all`, `askai todo`, `askai infra`, `askai savings`, `askai plugins info <id>` and `decisions`, `askai guide <moment>`, `askai work`, `askai audit`, `askai usage`, `askai check`.
@@ -349,7 +349,7 @@ Internal development builds, numbered 2.1 to 5.4, kept here for reference. Their
 ### 5.4.0 (21 October 2026): install from GitHub, share with your community (internal build)
 
 #### Added
-- `get.sh` and `get.ps1`: one command installs AskAI straight from https://github.com/aalokshah-business/AskAi (git clone, or GitHub's archive without git) into `~/.claude/askai/src`, then runs the installer with your options. `ASKAI_REF` pins a branch or tag; `ASKAI_REPO` / `ASKAI_REPO_URL` point at a fork.
+- `get.sh` and `get.ps1`: one command installs AskAI straight from https://github.com/dlabswork/AskAi (git clone, or GitHub's archive without git) into `~/.claude/askai/src`, then runs the installer with your options. `ASKAI_REF` pins a branch or tag; `ASKAI_REPO` / `ASKAI_REPO_URL` point at a fork.
 - `askai upgrade [--ref REF]`: fetch the latest AskAI and re-apply the profile and target recorded at install; `askai uninstall` also removes the source checkout.
 - GitHub Actions (`.github/workflows/test.yml`): tests, docs check and previews on Ubuntu, macOS and Windows (Node 20 and 22), plus the PowerShell self-test on Windows.
 - CONTRIBUTING.md, SECURITY.md, docs/RELEASING.md, `scripts/sums.js` (refresh SHA256SUMS.txt before a release).
