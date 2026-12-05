@@ -9,7 +9,7 @@ const cp = require('child_process'); const fs = require('fs'); const path = requ
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const dry = argv.includes('--dry-run');
-const repo = argv.includes('--repo') ? argv[argv.indexOf('--repo') + 1] : 'aalokshah-business/AskAi';
+const repo = argv.includes('--repo') ? argv[argv.indexOf('--repo') + 1] : 'dlabswork/AskAi';
 const owner = repo.split('/')[0];
 const version = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const show = a => `gh ${a.map(x => (/[\s"]/.test(x) ? JSON.stringify(x) : x)).join(' ')}`;

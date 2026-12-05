@@ -83,7 +83,7 @@ test('CI workflow and community files are in place; package.json points at the r
   const ci = read('.github/workflows/test.yml');
   for (const s of ['ubuntu-latest', 'macos-latest', 'windows-latest', 'node scripts/ci-test.js', 'gen-docs.js --check', 'windows-selftest.ps1', 'preview-matrix.sh', 'node:22-bookworm', 'node:22-alpine']) assert.ok(ci.includes(s), s);
   for (const f of ['CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASING.md', 'scripts/sums.js']) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
-  assert.strictEqual(JSON.parse(read('package.json')).repository.url, 'https://github.com/aalokshah-business/AskAi.git');
+  assert.strictEqual(JSON.parse(read('package.json')).repository.url, 'https://github.com/dlabswork/AskAi.git');
   const version = JSON.parse(read('package.json')).version;
-  assert.ok(read('README.md').includes(`raw.githubusercontent.com/aalokshah-business/AskAi/v${version}/get.sh | bash -s --`));
+  assert.ok(read('README.md').includes(`raw.githubusercontent.com/dlabswork/AskAi/v${version}/get.sh | bash -s --`));
 });

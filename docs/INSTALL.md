@@ -17,7 +17,7 @@ $askaiSource = Join-Path $HOME '.askai\src'
 $projectPath = 'C:\code\myapp'  # change to your existing project folder
 if (-not (Test-Path -LiteralPath $projectPath -PathType Container)) { throw "Project folder not found: $projectPath" }
 New-Item -ItemType Directory -Force -Path (Split-Path $askaiSource) | Out-Null
-git clone https://github.com/aalokshah-business/AskAi.git $askaiSource
+git clone https://github.com/dlabswork/AskAi.git $askaiSource
 powershell -NoProfile -ExecutionPolicy Bypass -File "$askaiSource\install.ps1" -DryRun -Target all -Workflow coding -Project $projectPath
 powershell -NoProfile -ExecutionPolicy Bypass -File "$askaiSource\install.ps1" -Target all -Workflow coding -Project $projectPath -Yes
 ```
@@ -37,7 +37,7 @@ project_path="$HOME/code/myapp" # change to your existing project folder
 ls -ld "$project_path" # stop and correct the path if this fails
 askai_source="$HOME/.askai/src"
 mkdir -p "$(dirname "$askai_source")"
-git clone https://github.com/aalokshah-business/AskAi.git "$askai_source"
+git clone https://github.com/dlabswork/AskAi.git "$askai_source"
 bash "$askai_source/install.sh" --dry-run --target cursor --profile coding --project "$project_path"
 bash "$askai_source/install.sh" --target cursor --profile coding --project "$project_path" --yes
 "$HOME/.askai/bin/askai" setup --project "$project_path"
@@ -52,13 +52,13 @@ For Claude Code, Codex or Antigravity too, install and sign in to those hosts fi
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.ps1))) -Target all -Project C:\code\myapp -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.ps1))) -Target all -Project C:\code\myapp -Yes
 ```
 
 macOS, Linux or WSL:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.sh | bash -s -- --target all --project ~/code/myapp --yes
+curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.sh | bash -s -- --target all --project ~/code/myapp --yes
 ```
 
 Then open a new terminal and run one check:
@@ -75,8 +75,8 @@ Restart Claude Code, Codex, Antigravity, and Cursor. In the project chat, `/aska
 
 ```text
 Set up AskAI for this repository. From the repository root, run the one command for this OS and wait for it to finish (it asks no questions):
-- macOS, Linux or WSL: curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.sh | bash -s -- --target all --project . --yes
-- Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.ps1))) -Target all -Project . -Yes"
+- macOS, Linux or WSL: curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.sh | bash -s -- --target all --project . --yes
+- Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.ps1))) -Target all -Project . -Yes"
 Then run, from the repository: askai setup .
 (if askai is not found yet, use its full path: ~/.askai/bin/askai, or askai.cmd on Windows)
 Reply with what was installed, anything that failed, the plugin-ready report, and my to-do list. Change no other files. Remind me to restart this session, then run /askai-plugins once.
@@ -102,7 +102,7 @@ askai bootstrap --repo --profile max   # writes .devcontainer/askai-postcreate.s
 Then add `"postCreateCommand": "bash .devcontainer/askai-postcreate.sh"` to `devcontainer.json`. Without a repository, run the same thing by hand, once:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.sh | bash -s -- --yes --profile max
+curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/main/get.sh | bash -s -- --yes --profile max
 ```
 
 The generated script is safe to run again and also runs `askai init` for the workspace folder (`askai init --refresh` once it is set up). It installs `curl` and `git` if they are missing, installs AskAI (or runs `askai update` when it is already there, which pulls the latest and re-applies your profile), runs `askai install --retry` to finish anything that needed a new shell (Rust's PATH, for example), runs `askai project sync` and `askai project refresh`, and ends with `askai check --all`.
@@ -127,13 +127,13 @@ For a machine that only ever needs to turn a PDF, Office file, web page or YouTu
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.ps1))) -ConvertOnly -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/main/get.ps1))) -ConvertOnly -Yes
 ```
 
 macOS, Linux or WSL:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.sh | bash -s -- --convert-only --yes
+curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/main/get.sh | bash -s -- --convert-only --yes
 ```
 
 One command: the app opens itself once the install finishes, straight to the **Convert To Markdown** tab, with **Command** and **Help** greyed out. That is a state of the same app, not a separate build -- a plain `askai install` on any other machine gets every tab working, and `askai desktop mode` reports which state a given machine is in. Add `-NoDesktop` / `--no-desktop` as well for a CLI-only install that does not open anything; convert from the terminal with `askai convert <file-or-URL> [--out file.md]`.
@@ -151,7 +151,7 @@ AskAI configures the hosts you select; it does not sign in to their accounts. Th
 
 With **all four** installed, use `--target all` on Linux or `-Target all` on Windows. With only Cursor, use `--target cursor` or `-Target cursor`. The `coding` profile is the same on both operating systems (`--profile coding` / `-Workflow coding`); choose `max` only after reviewing `askai plugins decisions`. In every host, run `askai setup --project <local-folder>` in a terminal and `/askai-cli` (Codex: `$askai-cli`) in the project chat. AI review uses model tokens; `askai` terminal commands do not.
 
-**Other ways to get it.** Clone it (`git clone https://github.com/aalokshah-business/AskAi ~/tools/AskAI`) or download the ZIP from GitHub (Code, Download ZIP), then run the installer in that folder with the same options: `bash ~/tools/AskAI/install.sh --target all --project ~/code/myapp --yes`, or on Windows `powershell -ExecutionPolicy Bypass -File C:\tools\AskAI\install.ps1 -Target all -Project C:\code\myapp -Yes`. With Node.js and git installed, `npx github:aalokshah-business/AskAi install --target all --project . --yes` works too.
+**Other ways to get it.** Clone it (`git clone https://github.com/dlabswork/AskAi ~/tools/AskAI`) or download the ZIP from GitHub (Code, Download ZIP), then run the installer in that folder with the same options: `bash ~/tools/AskAI/install.sh --target all --project ~/code/myapp --yes`, or on Windows `powershell -ExecutionPolicy Bypass -File C:\tools\AskAI\install.ps1 -Target all -Project C:\code\myapp -Yes`. With Node.js and git installed, `npx github:dlabswork/AskAi install --target all --project . --yes` works too.
 
 **Keeping it current.** `askai update` fetches the latest AskAI from GitHub, re-applies your profile, refreshes the agent files of every registered project to the current model tiers, and ends with a highlighted reminder to exit and reopen `askai cli` (the open shell keeps running the old version); `askai tools update` upgrades installed tools. `askai upgrade --agents` opens Claude Code, Cursor and Codex in sequence for source-backed reviews; this spends model tokens and needs all three CLIs on PATH. Before running a script from the internet you can read it first: [get.sh](../get.sh), [get.ps1](../get.ps1), and [SECURITY.md](../SECURITY.md) for what the installer changes.
 

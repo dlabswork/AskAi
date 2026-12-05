@@ -87,7 +87,7 @@ SLIDES = [
             ("Need", "Node.js 18 or newer, and Git. Sign in to the host you use. An API key overrides a subscription, so remove it unless you mean to pay per token."),
             ("Default command", "The installer dry-run lists every change. The install uses the coding profile unless you pass --profile max."),
             ("Then", "Restart the host. Open the project folder itself. Type / and choose askai-cli. Type / and choose askai-plugins once."),
-            ("Where", "github.com/aalokshah-business/AskAi — docs/INSTALL.md and docs/ASKAI_GUIDE.md"),
+            ("Where", "github.com/dlabswork/AskAi — docs/INSTALL.md and docs/ASKAI_GUIDE.md"),
         ],
     },
 ]

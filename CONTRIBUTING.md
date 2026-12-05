@@ -14,7 +14,7 @@ Only the maintainer can push to this repository. To propose a change, fork it, m
 ## Working on AskAI
 
 ```bash
-git clone https://github.com/aalokshah-business/AskAi && cd AskAi
+git clone https://github.com/dlabswork/AskAi && cd AskAi
 node --test test/*.test.js           # unit and CLI tests (Node 20+; no network, nothing outside temp folders)
 bash scripts/preview-matrix.sh       # install previews for every OS and tool
 node scripts/gen-docs.js             # regenerate docs/ARCHITECTURE.md from the code (CI fails when it is stale)

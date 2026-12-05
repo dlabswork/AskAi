@@ -134,7 +134,7 @@ def category_items(data, key):
 SETUP_SEQUENCE = [
     ("bar", "START HERE  \u00b7  the one-time sequence", AMBER),
     ("label", "ONCE PER MACHINE"),
-    ("step", "1", "curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.sh | bash -s -- --yes",
+    ("step", "1", "curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/main/get.sh | bash -s -- --yes",
      "Install AskAI (macOS, Linux, WSL, devcontainer). Windows: get.ps1 -Yes. Container: askai bootstrap --repo writes the post-create script.", False),
     ("step", "2", "askai install --retry", "Finish anything that needed a new shell, a package or a sign-in. Finished parts are skipped.", False),
     ("step", "3", "askai check --all  |  askai infra  |  askai status", "Verify: 0 failing, every host, MCP server, plugin and tier listed.", False),
