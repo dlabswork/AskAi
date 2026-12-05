@@ -2,7 +2,7 @@
 .SYNOPSIS
   Install AskAI straight from GitHub, then run install.ps1 with your options (Windows).
 .DESCRIPTION
-  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.ps1))) -Target all -Project C:\code\myapp -Yes
+  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/main/get.ps1))) -Target all -Project C:\code\myapp -Yes
 
   The source stays in %USERPROFILE%\.askai\src (a git checkout when git is installed, else GitHub's zip), so
   `askai update` can refresh it. Every option after the script goes to install.ps1 unchanged; -Project is resolved to a full
@@ -11,7 +11,7 @@
   This script never closes your PowerShell window.
 #>
 $ErrorActionPreference = 'Stop'
-$repo = if ($env:ASKAI_REPO) { $env:ASKAI_REPO } else { 'aalokshah-business/AskAi' }
+$repo = if ($env:ASKAI_REPO) { $env:ASKAI_REPO } else { 'dlabswork/AskAi' }
 $url = if ($env:ASKAI_REPO_URL) { $env:ASKAI_REPO_URL } else { "https://github.com/$repo.git" }
 $dir = if ($env:ASKAI_DIR) { $env:ASKAI_DIR } else { Join-Path $env:USERPROFILE '.askai\src' }
 function Assert-ReplaceableSource([string]$Target) {

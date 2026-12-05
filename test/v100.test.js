@@ -11,7 +11,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 test('MIT licence, code owner, ruleset that keeps main safe, read-only workflow token', () => {
   assert.match(read('LICENSE'), /^MIT License/); assert.strictEqual(JSON.parse(read('package.json')).license, 'MIT');
-  assert.match(read('.github/CODEOWNERS'), /^\* @aalokshah-business$/m);
+  assert.match(read('.github/CODEOWNERS'), /^\* @dlabswork$/m);
   const rs = JSON.parse(read('.github/rulesets/protect-main.json'));
   const types = rs.rules.map(r => r.type); for (const t of ['deletion', 'non_fast_forward', 'pull_request']) assert.ok(types.includes(t), t);
   assert.deepStrictEqual(rs.conditions.ref_name.include, ['~DEFAULT_BRANCH']); assert.strictEqual(rs.enforcement, 'active');
@@ -27,11 +27,11 @@ test('setup-github.js: dry run lists every setting; with gh it applies them and 
   const H = fs.mkdtempSync(path.join(os.tmpdir(), 'askai-gh-'));
   try {
     const log = path.join(H, 'calls.log');
-    fs.writeFileSync(path.join(H, 'gh'), `#!/bin/sh\necho "$*" >> "${log}"\ncase "$*" in\n  "release view"*) exit 1 ;;\n  "api repos/aalokshah-business/AskAi/rulesets") echo "[]" ;;\n  "api repos/aalokshah-business/AskAi/collaborators"*) echo "aalokshah-business" ;;\nesac\nexit 0\n`); fs.chmodSync(path.join(H, 'gh'), 0o755);
+    fs.writeFileSync(path.join(H, 'gh'), `#!/bin/sh\necho "$*" >> "${log}"\ncase "$*" in\n  "release view"*) exit 1 ;;\n  "api repos/dlabswork/AskAi/rulesets") echo "[]" ;;\n  "api repos/dlabswork/AskAi/collaborators"*) echo "dlabswork" ;;\nesac\nexit 0\n`); fs.chmodSync(path.join(H, 'gh'), 0o755);
     const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'setup-github.js')], { encoding: 'utf8', env: { ...process.env, PATH: `${H}:${process.env.PATH}` } });
     assert.strictEqual(r.status, 0, r.stdout + r.stderr);
     const calls = fs.readFileSync(log, 'utf8');
-    for (const s of ['auth status', 'repo edit aalokshah-business/AskAi --visibility public', '-X POST repos/aalokshah-business/AskAi/rulesets --input', 'release create v'+require('../package.json').version]) assert.ok(calls.includes(s), s);
+    for (const s of ['auth status', 'repo edit dlabswork/AskAi --visibility public', '-X POST repos/dlabswork/AskAi/rulesets --input', 'release create v'+require('../package.json').version]) assert.ok(calls.includes(s), s);
     assert.match(r.stdout, /nobody but you can push/);
   } finally { fs.rmSync(H, { recursive: true, force: true }); }
 });

@@ -1014,7 +1014,7 @@ function cmdStatusline(o) {
 function cmdUpdateSelf(o, rest) {
   const cp = require('child_process'); const ctx = buildCtx(o, true);
   const src = path.join(ctx.paths.askaiDir, 'src');
-  const url = process.env.ASKAI_REPO_URL || `https://github.com/${process.env.ASKAI_REPO || 'aalokshah-business/AskAi'}.git`;
+  const url = process.env.ASKAI_REPO_URL || `https://github.com/${process.env.ASKAI_REPO || 'dlabswork/AskAi'}.git`;
   const git = ctx.which('git');
   if (!git) { console.log('git is not installed. Run the one-line installer again instead (README, Quick start); it downloads the latest AskAI without git.'); return 1; }
   const exists = fs.existsSync(path.join(src, '.git'));
@@ -1913,7 +1913,7 @@ async function main() {
   switch (cmd) {
     case 'cli': return cmdCli(o);
     case 'install': return cmdInstall(o);
-    case 'update': { const ctx = buildCtx(o, true); if (o.check) { const cp = require('child_process'); const url = process.env.ASKAI_REPO_URL || `https://github.com/${process.env.ASKAI_REPO || 'aalokshah-business/AskAi'}.git`; console.log(`askai update --check · local ${VERSION}`); const r = cp.spawnSync('git', ['ls-remote', url, 'HEAD'], { encoding: 'utf8', timeout: 20000, windowsHide: true }); if (r.status !== 0) { console.log('could not reach the AskAI git remote'); return 1; } console.log(`remote ${String(r.stdout || '').split(/\s/)[0].slice(0, 12) || 'unknown'}`); return 0; } hintOnce(ctx, 'update-means-askai', 'askai update now updates AskAI itself. Installed tools: askai tools update'); return cmdUpdateSelf(o, rest); }
+    case 'update': { const ctx = buildCtx(o, true); if (o.check) { const cp = require('child_process'); const url = process.env.ASKAI_REPO_URL || `https://github.com/${process.env.ASKAI_REPO || 'dlabswork/AskAi'}.git`; console.log(`askai update --check · local ${VERSION}`); const r = cp.spawnSync('git', ['ls-remote', url, 'HEAD'], { encoding: 'utf8', timeout: 20000, windowsHide: true }); if (r.status !== 0) { console.log('could not reach the AskAI git remote'); return 1; } console.log(`remote ${String(r.stdout || '').split(/\s/)[0].slice(0, 12) || 'unknown'}`); return 0; } hintOnce(ctx, 'update-means-askai', 'askai update now updates AskAI itself. Installed tools: askai tools update'); return cmdUpdateSelf(o, rest); }
     case 'tools': { if ((o._[1] || '') !== 'update') { console.error('askai tools update'); return 1; } return cmdUpdate(o); }
     case 'status': return cmdStatus(o);
     case 'profiles': return cmdProfiles(o);

@@ -4,14 +4,14 @@ Oct 20, 2026 · @Aalok Shah
 
 ## Start here: one command per project
 
-AskAI installs straight from GitHub ([aalokshah-business/AskAi](https://github.com/aalokshah-business/AskAi)): nothing to download first. Run one command per project. It fetches AskAI into `~/.claude/askai/src` (so `askai upgrade` can refresh it later), installs or refreshes it for Claude Code, Codex, Antigravity and Cursor with every optimiser (the `max` profile), writes the project's knowledge pack, and ends with the remaining setup and review steps. Running it again for another project is safe: whatever is already set up is skipped.
+AskAI installs straight from GitHub ([dlabswork/AskAi](https://github.com/dlabswork/AskAi)): nothing to download first. Run one command per project. It fetches AskAI into `~/.claude/askai/src` (so `askai upgrade` can refresh it later), installs or refreshes it for Claude Code, Codex, Antigravity and Cursor with every optimiser (the `max` profile), writes the project's knowledge pack, and ends with the remaining setup and review steps. Running it again for another project is safe: whatever is already set up is skipped.
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.ps1))) -Target all -Workflow max -Project C:\code\myapp -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/main/get.ps1))) -Target all -Workflow max -Project C:\code\myapp -Yes
 ```
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.sh | bash -s -- --target all --profile max --project ~/code/myapp --yes
+curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/main/get.sh | bash -s -- --target all --profile max --project ~/code/myapp --yes
 ```
 
 Then open a new terminal and run `askai setup <repo>`. That one command runs status, the guideline audit, infra, which plugins are waiting, the to-do list, and the file validator. Restart each tool. `/askai-cli` reviews the project pack. `/askai-plugins` finishes one-time plugin setup. Add `-DryRun` or `--dry-run` for a preview, or leave out the `max` profile for the evidence-based default. The command always installs the latest AskAI. To read the script before running it, open `get.sh` or `get.ps1` in the repository.
@@ -20,14 +20,14 @@ Then open a new terminal and run `askai setup <repo>`. That one command runs sta
 
 ```text
 Set up AskAI for this repository. From the repository root, run the one command for this OS and wait for it to finish (it asks no questions):
-- macOS, Linux or WSL: curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.sh | bash -s -- --target all --profile max --project . --yes
-- Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.ps1))) -Target all -Workflow max -Project . -Yes"
+- macOS, Linux or WSL: curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/main/get.sh | bash -s -- --target all --profile max --project . --yes
+- Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/main/get.ps1))) -Target all -Workflow max -Project . -Yes"
 Then run, from the repository: askai setup .
 (if askai is not found yet, use its full path: ~/.claude/askai/bin/askai, or askai.cmd on Windows)
 Reply with what was installed, anything that failed, the plugin-ready report, and my to-do list. Change no other files. Remind me to restart this session, then run /askai-plugins once.
 ```
 
-Other ways to get it: `git clone https://github.com/aalokshah-business/AskAi`, or the ZIP from GitHub, then run `install.sh` or `install.ps1` in that folder with the same options. Keep it current with `askai upgrade` (AskAI itself) and `askai update` (the tools it installed). In the terminal afterwards: `askai help all` lists every command, `askai plugins info <id>` explains each plugin, `askai guide work` shows the etiquette with your open to-dos.
+Other ways to get it: `git clone https://github.com/dlabswork/AskAi`, or the ZIP from GitHub, then run `install.sh` or `install.ps1` in that folder with the same options. Keep it current with `askai upgrade` (AskAI itself) and `askai update` (the tools it installed). In the terminal afterwards: `askai help all` lists every command, `askai plugins info <id>` explains each plugin, `askai guide work` shows the etiquette with your open to-dos.
 
 AskAI is one command-line tool that sets up Claude Code, Codex, Antigravity and Cursor for the longest possible usage, checks that they stay that way, and helps at the two moments that waste the most: taking a break and coming back. Part 1 covers AskAI itself. Part 2 covers the habits no tool can automate. Part 3 is the research behind both.
 

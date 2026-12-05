@@ -2,7 +2,7 @@
 
 **Desktop app:** Windows installation adds **Ask AI** to the Desktop and Start Menu; graphical Linux installs add an application-menu launcher and desktop shortcut. Open it to convert PDF, Word, PowerPoint, Excel, images or YouTube captions to Markdown, or select an AskAI command and view its output. Local files default to Markdown in the same folder; an output-folder picker and collision-safe filenames are included. Run `askai desktop` to open it. Separate setup: `powershell -File .\setup-desktop.ps1 -Yes` from this checkout, or `askai desktop install --yes` after installing AskAI. Linux Docker/container and headless environments skip the GUI; macOS keeps the CLI. Linux separate setup: `bash ./setup-desktop.sh --yes`. Windows/Linux can opt out with `--no-desktop` (`install.ps1 -NoDesktop`). See [desktop setup and conversion limits](docs/INSTALL.md#ask-ai-desktop-windows-and-linux).
 
-[![test](https://github.com/aalokshah-business/AskAi/actions/workflows/test.yml/badge.svg)](https://github.com/aalokshah-business/AskAi/actions/workflows/test.yml)
+[![test](https://github.com/dlabswork/AskAi/actions/workflows/test.yml/badge.svg)](https://github.com/dlabswork/AskAi/actions/workflows/test.yml)
 
 askai makes AI coding subscriptions last longer. It installs and wires up existing token-saving tools for **Claude Code, Cursor, OpenAI Codex and Google Antigravity** on **Windows, macOS, Linux and WSL**, chooses the set by the kind of work (coding, documents, both, or minimal), sets each tool's own cheap defaults, and shows the savings those tools measure. It keeps a session ledger so any of the four agents can pick a task up again after a break, and prints an offline cheat sheet. The only hooks it registers are a couple of in-session reminders (`prompt-hooks`); it does not run a proxy, router or background process.
 
@@ -24,7 +24,7 @@ AskAI installs straight from GitHub: nothing to download first. Run **one comman
 $askaiSource = Join-Path $HOME '.askai\src'
 $projectPath = 'C:\code\myapp'  # existing local project folder
 New-Item -ItemType Directory -Force -Path (Split-Path $askaiSource) | Out-Null
-git clone https://github.com/aalokshah-business/AskAi.git $askaiSource
+git clone https://github.com/dlabswork/AskAi.git $askaiSource
 powershell -NoProfile -ExecutionPolicy Bypass -File "$askaiSource\install.ps1" -DryRun -Target all -Workflow coding -Project $projectPath
 powershell -NoProfile -ExecutionPolicy Bypass -File "$askaiSource\install.ps1" -Target all -Workflow coding -Project $projectPath -Yes
 ```
@@ -38,7 +38,7 @@ project_path="$HOME/code/myapp" # existing local project folder
 ls -ld "$project_path" # stop and correct the path if this fails
 askai_source="$HOME/.askai/src"
 mkdir -p "$(dirname "$askai_source")"
-git clone https://github.com/aalokshah-business/AskAi.git "$askai_source"
+git clone https://github.com/dlabswork/AskAi.git "$askai_source"
 bash "$askai_source/install.sh" --dry-run --target cursor --profile coding --project "$project_path"
 bash "$askai_source/install.sh" --target cursor --profile coding --project "$project_path" --yes
 "$HOME/.askai/bin/askai" setup --project "$project_path"
@@ -49,13 +49,13 @@ Restart Cursor, open that project, then run `/askai-cli` in its chat to open the
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.ps1))) -Target all -Project C:\code\myapp -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.ps1))) -Target all -Project C:\code\myapp -Yes
 ```
 
 macOS, Linux or WSL:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.sh | bash -s -- --target all --project ~/code/myapp --yes
+curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.sh | bash -s -- --target all --project ~/code/myapp --yes
 ```
 
 Then open a new terminal and run `askai setup --project NAME`. That one command runs status, the guideline audit, infra, which plugins are waiting, the to-do list, and the file validator. Restart each tool. `/askai-cli` (Codex: `$askai-cli`) reviews the project pack. `/askai-plugins` finishes one-time plugin setup. The project passed during install is registered by folder name. Use `askai project list` to see it. [Project management](docs/PROJECT_MANAGEMENT.md) covers two or more repositories and shell integration. Add `-DryRun` / `--dry-run` to preview installation settings; the one-line bootstrap still downloads the AskAI source first.
@@ -64,14 +64,14 @@ Then open a new terminal and run `askai setup --project NAME`. That one command 
 
 ```text
 Set up AskAI for this repository. From the repository root, run the one command for this OS and wait for it to finish (it asks no questions):
-- macOS, Linux or WSL: curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.sh | bash -s -- --target all --project . --yes
-- Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/v1.3.0/get.ps1))) -Target all -Project . -Yes"
+- macOS, Linux or WSL: curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.sh | bash -s -- --target all --project . --yes
+- Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/v1.3.0/get.ps1))) -Target all -Project . -Yes"
 Then run, from the repository: askai setup .
 (if askai is not found yet, use its full path: ~/.askai/bin/askai, or askai.cmd on Windows)
 Reply with what was installed, anything that failed, the plugin-ready report, and my to-do list. Change no other files. Remind me to restart this session, then run /askai-plugins once.
 ```
 
-**Other ways to get it.** Clone it (`git clone https://github.com/aalokshah-business/AskAi ~/tools/AskAI`) or download the ZIP from GitHub (Code, Download ZIP), then run the installer in that folder with the same options: `bash ~/tools/AskAI/install.sh --target all --project ~/code/myapp --yes`, or on Windows `powershell -ExecutionPolicy Bypass -File C:\tools\AskAI\install.ps1 -Target all -Project C:\code\myapp -Yes`. With Node.js and git installed, `npx github:aalokshah-business/AskAi install --target all --project . --yes` works too.
+**Other ways to get it.** Clone it (`git clone https://github.com/dlabswork/AskAi ~/tools/AskAI`) or download the ZIP from GitHub (Code, Download ZIP), then run the installer in that folder with the same options: `bash ~/tools/AskAI/install.sh --target all --project ~/code/myapp --yes`, or on Windows `powershell -ExecutionPolicy Bypass -File C:\tools\AskAI\install.ps1 -Target all -Project C:\code\myapp -Yes`. With Node.js and git installed, `npx github:dlabswork/AskAi install --target all --project . --yes` works too.
 
 **New machine or devcontainer.** One idempotent script does everything: `askai bootstrap --repo` writes `.devcontainer/askai-postcreate.sh` (details in [docs/INSTALL.md](docs/INSTALL.md), "A new machine or a devcontainer"). An existing machine needs only `askai update`, then `exit` and reopen `askai cli`.
 
@@ -80,11 +80,11 @@ Reply with what was installed, anything that failed, the plugin-ready report, an
 **Just the desktop app for Markdown conversion, no coding setup.** For a machine that only needs to turn PDFs, Office files, web pages or YouTube videos into Markdown -- an office laptop, say -- `--convert-only` installs just the Ask AI desktop app and `markitdown`: no Claude Code, Codex, Antigravity or Cursor settings, rules, MCP servers or plugins. One command, and the app opens itself when it finishes:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.ps1))) -ConvertOnly -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/dlabswork/AskAi/main/get.ps1))) -ConvertOnly -Yes
 ```
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aalokshah-business/AskAi/main/get.sh | bash -s -- --convert-only --yes
+curl -fsSL https://raw.githubusercontent.com/dlabswork/AskAi/main/get.sh | bash -s -- --convert-only --yes
 ```
 
 It opens straight to the **Convert To Markdown** tab, with **Command** and **Help** greyed out -- there is no coding setup for them to act on. This is the same app a full install gets, not a separate build: running plain `askai install` on any other machine still gets every tab working. Add `-NoDesktop` / `--no-desktop` too for a CLI-only install (`askai convert <file-or-URL>`) that opens nothing.

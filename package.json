@@ -15,11 +15,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/aalokshah-business/AskAi.git"
+    "url": "https://github.com/dlabswork/AskAi.git"
   },
-  "homepage": "https://github.com/aalokshah-business/AskAi#readme",
+  "homepage": "https://github.com/dlabswork/AskAi#readme",
   "bugs": {
-    "url": "https://github.com/aalokshah-business/AskAi/issues"
+    "url": "https://github.com/dlabswork/AskAi/issues"
   },
   "license": "MIT",
   "author": "Aalok Shah"
