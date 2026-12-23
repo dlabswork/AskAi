@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "event_id": "64e58f5e-eeff-440e-8057-3bf38e520f57",
+  "project_id": "063e5132-4d72-41fe-a871-6e7bcbef8fcd",
+  "kind": "project.initialized",
+  "actor": {
+    "type": "tool",
+    "id": "dlw"
+  },
+  "at": "2026-12-23T17:34:14.411Z",
+  "payload": {
+    "library": {
+      "id": "dlw-universal",
+      "version": "1.18.0"
+    },
+    "platforms": [
+      "software"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "payload_digest": "197aae8a3ee095952dfd2b137c78c1f9850e86578644f52be7af0dc6c447a34b",
+  "seq": 1
+}
