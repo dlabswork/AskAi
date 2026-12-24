@@ -22,7 +22,7 @@ C0  Android Development    1 of 35 executed    34 pending
 Prompt  Title                                                 Status    Machine  Human  Last run
 ------  ----------------------------------------------------  --------  -------  -----  ----------------
 P00     Universal project profile builder                     missing         -      -  -
-P01     Repository and reference discovery                    pending        10      1  -
+P01     Repository and reference discovery                    blocked         9      1  -
 P02     Requirements and feature inventory                    missing         -      -  -
 P03     Feature enhancement and prioritization                missing         -      -  -
 P05     Data, identity, security and privacy design           missing         -      -  -
@@ -99,7 +99,7 @@ C2  Website    1 of 35 executed    34 pending
 Prompt  Title                                                 Status    Machine  Human  Last run
 ------  ----------------------------------------------------  --------  -------  -----  ----------------
 P00     Universal project profile builder                     missing         -      -  -
-P01     Repository and reference discovery                    pending        10      1  -
+P01     Repository and reference discovery                    blocked         9      1  -
 P02     Requirements and feature inventory                    missing         -      -  -
 P03     Feature enhancement and prioritization                missing         -      -  -
 P05     Data, identity, security and privacy design           missing         -      -  -
@@ -139,7 +139,7 @@ C3  Desktop    1 of 27 executed    26 pending
 Prompt  Title                                                 Status    Machine  Human  Last run
 ------  ----------------------------------------------------  --------  -------  -----  ----------------
 P00     Universal project profile builder                     missing         -      -  -
-P01     Repository and reference discovery                    pending        10      1  -
+P01     Repository and reference discovery                    blocked         9      1  -
 P02     Requirements and feature inventory                    missing         -      -  -
 P03     Feature enhancement and prioritization                missing         -      -  -
 P05     Data, identity, security and privacy design           missing         -      -  -
@@ -171,7 +171,7 @@ C4  Firmware    1 of 27 executed    26 pending
 Prompt  Title                                                 Status    Machine  Human  Last run
 ------  ----------------------------------------------------  --------  -------  -----  ----------------
 P00     Universal project profile builder                     missing         -      -  -
-P01     Repository and reference discovery                    pending        10      1  -
+P01     Repository and reference discovery                    blocked         9      1  -
 P02     Requirements and feature inventory                    missing         -      -  -
 P03     Feature enhancement and prioritization                missing         -      -  -
 P05     Data, identity, security and privacy design           missing         -      -  -
@@ -203,7 +203,7 @@ C5  Software    1 of 27 executed    26 pending
 Prompt  Title                                                 Status    Machine  Human  Last run
 ------  ----------------------------------------------------  --------  -------  -----  ----------------
 P00     Universal project profile builder                     missing         -      -  -
-P01     Repository and reference discovery                    pending        10      1  -
+P01     Repository and reference discovery                    blocked         9      1  -
 P02     Requirements and feature inventory                    missing         -      -  -
 P03     Feature enhancement and prioritization                missing         -      -  -
 P05     Data, identity, security and privacy design           missing         -      -  -
@@ -228,7 +228,7 @@ P35     Status reconciliation, resume and human actions       executed        0 
 P36     Retrospective and catalogue evolution proposal        missing         -      -  -
 P44     AI opportunity and architecture design                missing         -      -  -
 P79     Multilingual and accessibility quality                missing         -      -  -
-P93     Software complete verification                        failed         58      3  -
+P93     Software complete verification                        failed         54      8  -
 
 C6  Shared Backend    0 of 10 executed    10 pending
 
