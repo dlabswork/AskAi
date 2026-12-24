@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const h = require('./helpers');
 const plugins = require('../lib/plugins');
 const mcp = require('../lib/mcp');
+const cp = require('child_process');
 
 const { fs, path } = h;
 function sandbox(fn) {
@@ -95,3 +96,102 @@ test('a backup copied with its home folder to another location still restores', 
     assert.equal(h.readJson(path.join(copy, 'settings.json')).mine, 'claude');
   } finally { h.rm(moved); }
 }));
+
+// Stops the write to `target` (or its temp sibling) half way inside a child process, then kills that process, runs it
+// out of heap (capped at 32 MB) or fails the write as a full disk would. HOME and the other config roots point at the throwaway folder.
+function faultedWrite(home, target, code, mode) {
+  const script = `
+    const fs = require('fs'); const real = fs.writeFileSync;
+    fs.writeFileSync = (f, d, o) => {
+      if (!String(f).startsWith(${JSON.stringify(target)})) return real(f, d, o);
+      real(f, String(d).slice(0, Math.floor(String(d).length / 2)), o);
+      process.stderr.write('FAULT');
+      if (${JSON.stringify(mode)} === 'kill') process.kill(process.pid, 'SIGKILL');
+      if (${JSON.stringify(mode)} === 'oom') for (const hog = []; ;) hog.push(new Array(1e5).fill(1.5));
+      throw Object.assign(new Error('disk full'), { code: 'ENOSPC' });
+    };
+    ${code}`;
+  const env = { ...process.env, HOME: home, USERPROFILE: home, APPDATA: home, LOCALAPPDATA: home, CODEX_HOME: path.join(home, '.codex') };
+  return cp.spawnSync(process.execPath, ['--max-old-space-size=32', '-e', script], { cwd: path.join(__dirname, '..'), env, encoding: 'utf8' });
+}
+
+const q = JSON.stringify;
+const profileText = '# my own profile\nexport KEEP_ME=1\nalias ll="ls -l"\n';
+const loaded = `${profileText}# askai-project-shell:begin\nold loader\n# askai-project-shell:end\n`;
+const notes = '# My notes\n\nNever lose these hand-written lines.\n';
+const faultCases = {
+  'shell profile on install': d => ({ target: path.join(d, '.bashrc'), seed: profileText,
+    code: `require('./lib/project-shell').install(${q(path.join(d, 'data'))}, ${q(path.join(d, '.bashrc'))}, 'bash');` }),
+  'shell profile records': d => ({ target: path.join(d, 'data', 'shell-profiles.json'), seed: `${q([path.join(d, '.zshrc')])}\n`,
+    code: `require('./lib/project-shell').install(${q(path.join(d, 'data'))}, ${q(path.join(d, '.bashrc'))}, 'bash');` }),
+  'shell profile on uninstall': d => ({ target: path.join(d, '.bashrc'), seed: loaded,
+    also: [[path.join(d, 'data', 'shell-profiles.json'), q([path.join(d, '.bashrc')])]],
+    code: `require('./lib/project-shell').uninstall(${q(path.join(d, 'data'))});` }),
+  'session ledger compaction': d => ({ target: path.join(d, '.ai-work', 'session.jsonl'), seed: '{"event":"one","note":"first"}\n{"event":"two","note":"second"}\n',
+    code: `require('./lib/session').compactLedger(${q(d)});` }),
+  'model preferences': d => ({ target: path.join(d, '.claude', 'askai', 'models.json'), seed: '{"codex":{"build":{"model":"mine"}}}\n',
+    code: `const h = require('./test/helpers'); require('./lib/models').set(h.makeCtx(${q(path.join(d, '.claude'))}), 'claude.build', 'sonnet');` }),
+  'build selection': d => ({ target: path.join(d, '.ai-work', 'build-selection.json'), seed: '{"name":"my-earlier-choice"}\n',
+    also: [[path.join(d, 'platformio.ini'), '[env:uno]\n']],
+    code: `require('./lib/project-build').select(${q(d)}, 'uno');` }),
+  'project profile': d => ({ target: path.join(d, '.ai-work', 'profile.json'), seed: null,
+    code: `require('./lib/status').rememberProjectProfile(${q(d)}, 'lean');` }),
+  'instruction file on init': d => ({ target: path.join(d, 'AGENTS.md'), seed: notes,
+    code: `require('./lib/project').init(${q(d)}, {}, null, () => {});` }),
+  'project map': d => ({ target: path.join(d, 'docs', 'ai', 'PROJECT_MAP.md'), seed: notes,
+    code: `require('./lib/project').map(${q(d)}, {}, () => {});` }),
+  'git exclude on hide-local undo': d => ({ target: path.join(d, '.git', 'info', 'exclude'), seed: 'my-secret-folder/\n# askai hide-local\nAGENTS.md\n',
+    init: () => cp.execFileSync('git', ['init', '-q', d]),
+    code: `require('./lib/daily').hideLocal(${q(d)}, { undo: true });` }),
+  'handoff rewrite': d => ({ target: path.join(d, '.ai-work', 'HANDOFF.md'), seed: notes,
+    code: `require('./lib/daily').writeHandoff(${q(d)}, { sentence: 'next thing' });` }),
+  'cursor graphify rule': d => ({ target: path.join(d, '.cursor', 'rules', 'graphify.mdc'), seed: '---\nalwaysApply: true\n---\nmy rule text\n',
+    code: `require('./lib/cursor').scopeGraphifyRule(${q(path.join(d, '.cursor', 'rules', 'graphify.mdc'))}, false);` }),
+};
+
+for (const [name, make] of Object.entries(faultCases)) {
+  test(`a killed or failed write leaves the ${name} whole`, () => {
+    for (const mode of ['kill', 'oom', 'enospc']) {
+      const d = h.tmpHome();
+      try {
+        const c = make(d);
+        if (c.init) c.init();
+        if (c.seed !== null) h.write(c.target, c.seed);
+        for (const [f, text] of c.also || []) h.write(f, text);
+        const r = faultedWrite(d, c.target, c.code, mode);
+        assert.match(r.stderr, /FAULT/, `${mode}: the write was never reached\n${r.stderr}`);
+        const after = fs.existsSync(c.target) ? fs.readFileSync(c.target, 'utf8') : null;
+        assert.equal(after, c.seed, `${mode}: ${name} was damaged`);
+      } finally { h.rm(d); }
+    }
+  });
+}
+
+test('an atomic rewrite keeps a symlinked file a link and keeps its permissions', t => {
+  const d = h.tmpHome();
+  try {
+    const real = path.join(d, 'dotfiles', 'bashrc');
+    const link = path.join(d, '.bashrc');
+    h.write(real, profileText);
+    fs.chmodSync(real, 0o600);
+    try { fs.symlinkSync(real, link, 'file'); } catch (e) { if (e.code === 'EPERM') return t.skip('symlinks need Developer Mode here'); throw e; }
+    require('../lib/project-shell').install(path.join(d, 'data'), link, 'bash');
+    assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
+    assert.match(fs.readFileSync(real, 'utf8'), /KEEP_ME=1[\s\S]*askai-project-shell:begin/);
+    if (!h.WIN) assert.equal(fs.statSync(real).mode & 0o777, 0o600);
+  } finally { h.rm(d); }
+});
+
+test('an event recorded after a torn ledger append is still readable', () => {
+  const d = h.tmpHome();
+  try {
+    const session = require('../lib/session');
+    const ledger = path.join(d, session.DIR, 'session.jsonl');
+    h.write(ledger, '{"ts":"1","event":"kept"}\n{"ts":"2","ev');
+    session.run('pause', { repo: d, _: [] }, () => {});
+    const events = session.tailEvents(d, 5);
+    assert.match(events, /kept/);
+    assert.match(events, /PAUSE/);
+    assert.match(fs.readFileSync(ledger, 'utf8'), /\{"ts":"2","ev\n/, 'the torn line is kept as evidence');
+  } finally { h.rm(d); }
+});
