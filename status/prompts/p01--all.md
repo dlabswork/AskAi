@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Repository and reference discovery
 
-Prompt: P01; Platform: all; Revision: 37.
-Created: 2026-12-23T17:34:53.755Z; Updated: 2026-12-24T02:43:38.619Z; Last Completed Run: Never.
+Prompt: P01; Platform: all; Revision: 41.
+Created: 2026-12-23T17:34:53.755Z; Updated: 2026-12-24T12:16:25.021Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -17,11 +17,11 @@ Evidence: None.
 
 ### A2 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:34:53.755Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:16:25.021Z.
 
 - G02 Original visual quality: derive hierarchy, typography, spacing, illustrations, clipart, charts and motion from this project's audience and goal. References are inspiration only; never reproduce their names, prose, palettes, layouts, code or assets. Use original or properly licensed resources, record provenance and preserve copyright notices. In review, record copyright for copy, images, fonts, icons, code and third-party packages. Each item is original or licensed. A missing license or a copied asset is a finding. Decorative watermarks/backdrops must not obscure content or be confused with legal ownership marks.
 
-Note: None.
+Note: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A3 — P01 Repository and reference discovery: [Project Name]
@@ -35,11 +35,11 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (875
 
 ### A4 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:34:53.755Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:16:25.021Z.
 
 - G04 Complete localization: confirm the supported-language matrix at scoping; the default product requirement is English, Gujarati (`gu`), Hindi (`hi`) and Marathi (`mr`) across the three platforms. A selected language covers every page, screen, dialog, validation/error, notification and generated report, including dynamic application-owned copy. Do not conceal missing translations with English fallback. Check Indic shaping, fonts, clipping and formats, not only key parity. Preserve user-entered content unless translation is explicitly authorized; document proper-name/source-quotation exceptions.
 
-Note: None.
+Note: Owner confirms the supported languages and a native reviewer. &lt;PLACEHOLDER: languages, reviewer&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A5 — P01 Repository and reference discovery: [Project Name]
@@ -53,21 +53,21 @@ Evidence: None.
 
 ### A6 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:34:53.755Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T12:16:25.021Z.
 
 - G06 Product services: where reports exist, provide usable localized PDF export/download and appropriate sharing. Plan device import/export and user-controlled cloud/Google Drive backup when applicable, with consent, quota/retention settings and safe restore. Where accounts are required, include sign-up, login, forgotten-password recovery and shared account/entitlement behavior. Provide dedicated feedback and support paths; do not force accounts onto a public informational site merely to satisfy a checklist.
 
-Note: None.
+Note: Owner decides report, backup, account, feedback and support scope. &lt;PLACEHOLDER: decision per feature&gt; See test/evidence/dlw-checks-2026-12-24.md..
 Evidence: None.
 
 ### A7 — P01 Repository and reference discovery: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-23T17:34:53.755Z.
+Status: done; Owner: ai; Updated: 2026-12-24T12:16:25.021Z.
 
 - G07 Optional assistance: assess voice input/assistant and read-aloud controls for suitable workflows; document value, privacy, language availability and text alternatives before implementation. AI integration may include approved Internet research, retrieval and tool-assisted actions, with provenance, injection defenses, permissions, human control and spending limits. Neither this policy nor a prompt download authorizes paid calls, purchases, deployment or third-party load tests.
 
-Note: None.
-Evidence: None.
+Note: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md..
+Evidence: test/evidence/dlw-checks-2026-12-24.md (be9c343648be2a774951d1c6e2592b9c157e283013190ac37c70c616aa87cae7).
 
 ### A8 — P01 Repository and reference discovery: [Project Name]
 
@@ -459,3 +459,7 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (875
 - 2026-12-24T02:43:38.619Z | agent:claude | item | A39 =&gt; done: Pages, routes, components, sections and stored settings keys listed. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
 - 2026-12-24T02:43:38.619Z | agent:claude | item | A40 =&gt; done: Data stores, schema files and export points listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
 - 2026-12-24T02:43:38.619Z | agent:claude | item | A41 =&gt; done: Server, fetch, auth and export lines listed with locations. Static scan, test/evidence/dlw-verification-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:16:25.021Z | agent:claude | item | A2 =&gt; blocked: Owner decision on themes, design direction and visual baselines. &lt;PLACEHOLDER: decision&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:16:25.021Z | agent:claude | item | A4 =&gt; blocked: Owner confirms the supported languages and a native reviewer. &lt;PLACEHOLDER: languages, reviewer&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:16:25.021Z | agent:claude | item | A6 =&gt; blocked: Owner decides report, backup, account, feedback and support scope. &lt;PLACEHOLDER: decision per feature&gt; See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
+- 2026-12-24T12:16:25.021Z | agent:claude | item | A7 =&gt; done: Voice input and read-aloud assessed and documented. See test/evidence/dlw-checks-2026-12-24.md. | No Snapshot
