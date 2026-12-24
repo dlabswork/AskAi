@@ -4,6 +4,9 @@ AskAI follows semantic versioning from 1.0.0 (see [RELEASING.md](RELEASING.md)).
 
 ## Unreleased
 
+- Fixed data loss: same-named files from different tools (settings.json, hooks.json, mcp.json) now keep separate backup copies, and `askai restore` puts a copy back only on the file it came from. Older backups restore as before.
+- Fixed data loss: `askai plugins install context7` and `askai mcp on|off` no longer replace a configuration file they cannot parse.
+- MCP configuration and the todo list are now written atomically, so an interrupted write keeps the previous file.
 - The first run of `/askai-cli` and `/askai-gui` reads the project and writes the profile once the folder is known. It asks a person only afterwards, and only for a description or a type the files do not show, one question at a time.
 
 - `askai help` adds the AI CLI category. It lists `/askai-cli`, `/askai-gui`, and `/askai-plugins`.
