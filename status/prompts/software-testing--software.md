@@ -1,19 +1,19 @@
 <!-- dlw:prompt-status -->
 # Software complete verification
 
-Prompt: software-testing; Platform: software; Revision: 76.
-Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-24T12:17:32.150Z; Last Completed Run: Never.
+Prompt: software-testing; Platform: software; Revision: 116.
+Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-24T16:45:35.455Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
 ### A1 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - G01 Scope and progress: read the profile, approved criteria, architecture, `docs/PROJECT_STRUCTURE.md`, `status/action.md` and this prompt's status sheet first. Resume pending work or inspect changes since its content checkpoint. Apply these standards to the applicable product scope; record a reason for exclusions. Missing requirements become proposed criteria or owner actions, never silently omitted or auto-approved. Library maintenance and backend-only tasks do not acquire unrelated UI features.
 
-Note: None.
-Evidence: None.
+Note: Read AGENTS.md, profile, FEATURES.yaml, ARCHITECTURE invariants, PROJECT_STRUCTURE.md, status/action.md human items and the open sheet items (FEATURES.yaml lists no approved features); diff since baseline b58cfc4 checked; scope and exclusions in evidence..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A2 — P34 Delta review and regression planning: [Project Name]
 
@@ -44,12 +44,12 @@ Evidence: None.
 
 ### A5 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - G05 Data safety and trust: treat zero silent user-data loss as an acceptance requirement, not an unprovable guarantee. Preserve data and settings through crashes, upgrades, migrations and failed imports. After the first deployment, every later release, including a small update, must still show the data a person already saved on a website, Android, iOS, desktop, or any other application they use. If a change would drop, reset, hide, or fail to open that data, highlight it as a finding in the investigation, the review, and the deployment prompt. It does not pass. Validate before committing, retain recoverable last-good state and test backup restoration. Never repair a bug by wiping user data or using destructive migration fallbacks. Protect account isolation, secrets, sessions, logs, exports, retention and copyright/licensing throughout.
 
-Note: None.
-Evidence: None.
+Note: Found and fixed 4 data-loss defects (tests in test/data-safety.test.js; upgrade/rollback from v1.2.1 and v1.3.0 pass). Still written directly, not atomically (static check, not fault-injected): lib/project-shell.js:53,58,69 (shell profile and records), lib/session.js:137 (ledger), lib/status.js:153, lib/models.js:103, lib/project-build.js:51. Recoverable last-good state is not shown for those..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A6 — P34 Delta review and regression planning: [Project Name]
 
@@ -71,21 +71,21 @@ Evidence: test/evidence/dlw-checks-2026-12-24.md (be9c343648be2a774951d1c6e2592b
 
 ### A8 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/&lt;platform&gt;/&lt;version&gt;/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.
 
-Note: None.
-Evidence: None.
+Note: Layout, value-free out/variables.env (17 ASKAI_ names added) and ignored .env check out, but release evidence does not: SHA256SUMS.txt at tag v1.3.0 mismatches 4 of 281 files (AGENTS.md, docs/RELEASING.md, test/cli.test.js, test/v54.test.js). Regenerate with node scripts/sums.js before the next tag..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A9 — P34 Delta review and regression planning: [Project Name]
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - G09 Evidence: design, implement, review and test against the same criterion IDs. Include functional, integration, UI, visual, accessibility/localization, security/privacy, recovery/migration, performance and authorized stress/load/soak coverage as applicable. Unit tests do not prove rendering or device behavior. Record actual tools, revisions, environments, limits and artifacts. Missing devices, signing, translation review or console settings remain human actions.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: latency/load budgets and authorised target, screen-reader and visual acceptance of the desktop GUI, macOS/Linux/WSL hosts&gt; Ran: unit/CLI tests, fault, upgrade, fuzz, latency sample. Not run: load/soak, accessibility, visual..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A10 — Exhaustive analysis and repeat-run contract
 
@@ -98,12 +98,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A11 — Exhaustive analysis and repeat-run contract
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - Keep result artifacts immutable and hash-bound to the checked snapshot. If a referenced file changes, retain the original or revalidate before refreshing status evidence; never silently bless new contents. Keep the producing script, tracked, beside it.
 
-Note: None.
-Evidence: None.
+Note: Producing script tracked beside the evidence; evidence records source and log SHA-256 for the checked working tree..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A12 — Exhaustive analysis and repeat-run contract
 
@@ -350,12 +350,12 @@ Evidence: None.
 
 ### A39 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - UX03 Use graphics, icons, clipart, illustrations and data visualizations where they clarify the product. Supply accessible names or mark decoration appropriately, truthful chart scales/legends and non-color cues. License fonts and assets, optimize image/vector size, prevent layout shifts and keep content usable without animation. Support reduced motion, pause/stop and low-resource behavior; never let a decorative layer capture input or delay reading.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: person to check desktop GUI icons/graphics with a screen reader and reduced motion&gt; Ran: no Markdown image without alt text (git grep)..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A40 — Steps
 
@@ -368,12 +368,12 @@ Evidence: None.
 
 ### A41 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - UX05 Reports require correct, paginated, selectable/searchable PDF text with licensed embedded fonts where needed, readable tables/charts, date/units, language, page numbering and no clipped content. Test opening, download, cancellation, file naming, save/share behavior, Unicode extraction and rendering on target devices/browsers. Share only the intended authorized data; no public customer-data links by default.
 
-Note: None.
-Evidence: None.
+Note: Product generates no PDF reports: grep of askai.js and lib/ shows PDF only as markitdown input; shipped PDFs are documentation..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A42 — Steps
 
@@ -386,12 +386,12 @@ Evidence: None.
 
 ### A43 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - UX07 Voice input and read-aloud are separate optional capabilities. Plan on-demand microphone consent, visible recording state, cancellation, Play/Pause/Stop, interruption handling, available voices for every supported language and a usable text fallback. No silent recording or automatic reading of sensitive content. Missing device/language support is an explicit limitation, not English speech presented as a localized success.
 
-Note: None.
-Evidence: None.
+Note: No microphone, speech recognition or read-aloud code (grep of askai.js, lib/, standalone/); askai.js:1766 only tells the host that chat dictation is enough..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A44 — Steps
 
@@ -422,21 +422,21 @@ Evidence: None.
 
 ### A47 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - UX11 Bind visual before/after evidence to revision/build, screen/state, device/OS, viewport/density, locale, appearance and effective text setting. Match content/scroll positions or disclose differences. Inspect images and affected interactions/semantics; separate intended changes, regressions and confirmed baseline failures. Passing subsets do not erase failures/skips. Update docs and baselines through existing approvals; name unverified combinations and restore changed device preferences.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: interactive desktop session for before/after captures of the desktop GUI&gt; This change set alters no GUI or template file..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A48 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - RD01 Inventory all user data, attachments, settings, history and account-scoped caches. Define ownership, schema versions, retention, backup/restore and realistic RPO/RTO targets. Use transactional or atomic writes and recoverable migrations; retain the previous valid state until the replacement is validated. Synchronization is not a backup. No factory reset, destructive migration or deletion of the sole valid backup as an error-recovery shortcut.
 
-Note: None.
-Evidence: None.
+Note: Data inventory recorded. Still written directly, not atomically (static check, not fault-injected): lib/project-shell.js:53,58,69 (shell profile and records), lib/session.js:137 (ledger), lib/status.js:153, lib/models.js:103, lib/project-build.js:51. RPO/RTO only proposed. &lt;PLACEHOLDER: owner approval of RPO/RTO and backup retention&gt;.
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A49 — Steps
 
@@ -449,30 +449,30 @@ Evidence: None.
 
 ### A50 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - RD03 Device and cloud import/export need schema/size/path validation, preview and an explicit merge/replace decision before mutation. Use OS file pickers and durable user-selected locations, not only disposable app caches. For approved Google Drive support, distinguish visible user-owned backups from hidden app configuration, use least-privilege consent, and handle revoked access, quota, partial uploads, concurrency, encryption/key recovery, retention and deletion. Test restoration; an upload receipt alone proves no recoverability.
 
-Note: None.
-Evidence: None.
+Note: No device or cloud import/export of user data: no import/export command and no Drive integration (grep of askai.js and lib/help.js). Local backup restore is covered under VM09..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A51 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - RD04 Verify authentication/authorization boundaries, secure credential storage, transport, sensitive logs and exports, dependency/asset/font licenses and abuse controls. Where public forms exist, test validation, injection, CSRF where applicable, rate limits and accessible failure states. AI Internet/tool integrations must bound approved sources/actions, minimize customer data, cite retrieved evidence, reject instruction injection, and handle outages, quotas and cancellation without bypassing access controls.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: owner confirmation of asset/font licences in shipped PDFs/PPTX/images&gt; Ran: 0 npm dependencies, secret-pattern scan (2 README anchor false positives only), no plain http URL in installers..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A52 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - RD05 Select tools from the actual stack and current official documentation. Android: JVM/Compose/Espresso/UI Automator and Macrobenchmark; iOS: Swift Testing/XCTest, XCUITest and Instruments on a capable Mac/device; web: Playwright, accessibility tooling and production-build measurements. Candidates are not permission to install everything or claim unavailable coverage. Emulation does not replace all real-device evidence.
 
-Note: None.
-Evidence: None.
+Note: Stack from repo: Node &gt;=20 with node:test (official v20 docs checked), Python desktop GUI, PowerShell/sh installers. Nothing installed; unavailable lanes stated..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A53 — Steps
 
@@ -485,21 +485,21 @@ Evidence: None.
 
 ### A54 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - RD07 Use one documented build and deployment flow: current status and scope, declared checks (static analysis, sanitizer, leak runs), capable device/browser evidence, security/license/data-recovery gates, versioned packaging, authorized staging smoke, rollback rehearsal and explicit release approval. Name outputs `&lt;project-slug&gt;-&lt;version&gt;-&lt;platform&gt;-&lt;variant&gt;.&lt;ext&gt;` under `out/&lt;platform&gt;/&lt;version&gt;/`, with source revision, checksums, required signatures, release notes and an evidence manifest. Real `.env`, signing credentials, private service files and user data never enter Git or distributable artifacts.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: owner release approval, clean-machine staging smoke, static-analysis tool choice&gt; docs/RELEASING.md exists; rollback checked only in sandbox..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A55 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - RD08 Keep architecture, installation/one-command prerequisites, support, migration/restore, test cases and release runbooks current in the same project documentation map. Record criterion/check result, command/procedure, revision, timestamp, environment and artifact. Preserve meaningful user/audit history with privacy controls. Human-only store/Drive/provider setup, signing, credentials and manual acceptance belong in categorized `status/action.md`; complete independent AI work while those actions wait. No release-ready claim when required evidence is missing.
 
-Note: None.
-Evidence: None.
+Note: CHANGELOG updated; gen-docs --check passed; restore documented (docs/INSTALL.md section 12), releases in docs/RELEASING.md; results with revision/environment in evidence; human items already in status/action.md..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A56 — Steps
 
@@ -593,12 +593,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A66 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - IM02 Refresh the existing component/dependency map and critical-journey inventory before relying on it. Trace changed shared styles/tokens, routes, schemas, utilities and fixtures through transitive consumers and covering tests. An unmapped changed file is an uncertainty to investigate, not evidence that nothing depends on it. Record direct, consumer and global-build/test/environment invalidation reasons separately.
 
-Note: None.
-Evidence: None.
+Note: Dependency map refreshed (59 modules, 294 edges); consumers and covering tests of changed files and critical journeys recorded..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A67 — Evidence reuse and release decisions
 
@@ -647,66 +647,66 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A72 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - IM08 Prefer existing project thresholds and approved budgets, then propose missing ones. Start with targeted checks and broaden for demonstrated dependencies and mandatory release obligations. Do not weaken assertions, silently skip failures, fabricate check counts or invent capabilities to obtain a pass.
 
-Note: None.
-Evidence: None.
+Note: Targeted tests then full suite; existing test/budgets.json caps left unchanged; missing latency budget proposed; no assertion weakened or skipped..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A73 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-24T02:43:38.619Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM01 Unit and component: rules, serialization, validation, null/empty/large inputs, boundaries, time zones/clocks, transitions and deterministic errors. Use bounded seeded property/fuzz/mutation tests; report surviving faults. Coverage alone proves no correctness.
 
-Note: node --test test/*.test.js: exit 1 (total 607, passed 589, failed 3, skipped 15). See test/evidence/dlw-verification-2026-12-24.md..
-Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319bc4e81e40aac2e52db4b572632581984c8e521943).
+Note: npm test still has failures (see evidence: PowerShell policy and startup timing). Seeded 60-case CLI fuzz and boundary/corrupt-input checks passed; no mutation testing..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A74 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM02 Integration and contracts: Real adapters: schema/version compatibility, auth/tenant isolation, persistence, ordering/duplicates/retries, timeout/cancellation/idempotency. Separate fake-provider, sandbox-service and real integration proof; use synthetic accounts and reversible cleanup.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: installed Claude Code, Codex, Cursor and Antigravity CLIs with sandbox accounts&gt; Fake-runner tests, persistence, concurrency and version compatibility ran; no real-integration proof..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A75 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM03 End-to-end: verify each critical journey through entry/UI/API/domain/storage to visible completion/recovery. Cover first/returning users, loading/empty/error/denied/offline, session expiry/restoration, interrupted/concurrent work and unchanged consumers. Assert each action's outcome.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: disposable machine or VM for real install/uninstall, offline and interrupted journeys&gt; Sandbox CLI journeys ran in npm test..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A76 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM04 Environment lanes: Android host and instrumented emulator/physical device; iOS host/unit, simulator/physical device on Mac; web supported engines and narrow/wide viewports; desktop native OS/architecture and installer/updater; firmware host, simulator/emulator and hardware-in-the-loop. State lane limits; mobile performance needs physical hardware.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: macOS, Linux and WSL hosts, or a CI run of the pushed revision&gt; Only Windows 11 x64 ran..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A77 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM05 Visual and interaction: inspect captures/diffs with fixed fonts, assets, clock, renderer and fixtures. Test keyboard/focus, screen reader, touch, large text, zoom/reflow, themes/appearance, every supported language and reduced motion. Cover critical journeys individually; justify secondary pairwise sampling. Never hide failures with baseline/tolerance changes.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: person with desktop session and screen reader, supported-language list&gt; No visual or accessibility inspection ran..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A78 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM06 Trace and performance: name scenario/boundary/budget. Inspect retained sanitized Perfetto/system, Instruments, browser or target/RTOS traces for slow steps/frames, main-thread stalls, allocations, I/O and requests. Traceability links are not traces. Report cold/warm starts, samples, percentiles, variance, hardware, build and profiling overhead; one run is no benchmark.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: owner-approved CLI startup latency budget&gt; Measured version/help n=20 p50/p95 and one CPU profile (evidence); machine had 0.7 GB free; no true cold boot..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A79 — Evidence reuse and release decisions
 
@@ -719,21 +719,21 @@ Evidence: None.
 
 ### A80 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM08 Security and privacy: abuse/negative paths, authorization at every trust boundary, cross-account isolation, injection, credentials, exported/private data, permissions, dependencies and signed-artifact provenance. Scan authorized targets only; retain redacted reproducible evidence and residual-risk owners.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: artifact signing/provenance decision and security reviewer owning residual risk&gt; Ran: fuzz with injection-like input, secret scan, sandbox boundary tests, 0 dependencies..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A81 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - VM09 Recovery and compatibility: upgrade an identified prior release with synthetic records/attachments/history/settings in every locale; read/write, restart and inspect retained data. Test corrupt/older/newer backups, partial migration, target-path conflicts, commit failures, key availability, forward recovery and compatible rollback on copies. Compare stable IDs, counts and normalized checksums; launch/upload alone proves no restore.
 
-Note: None.
-Evidence: None.
+Note: Synthetic data (hi/gu/mr text) from v1.2.1 and v1.3.0 read and restored by the new code, 9 files hash-unchanged after read commands, old release restores new backups, corrupt/newer registry refused. No schema migration or keys exist..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A82 — Evidence reuse and release decisions
 
@@ -764,21 +764,21 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A85 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - TC03 Runs: smoke, changed-area, regression, full and release share one entry point; manifest actual commands/exits. Pin expected test identities to that revision; account for unmatched selectors and count mismatches. Derive expectations from approved requirements. Bound case/suite durations; exclude manual hold/debug helpers from automatic discovery. Check availability before shared-environment changes; stop on contention, isolate runs and restore owned changes. Controlled clocks do not prove real elapsed-time/soak behavior. Prove fixture preconditions/cleanup; failed hooks mean unexecuted assertions.
 
-Note: None.
-Evidence: None.
+Note: No single entry point for smoke/changed/full/release runs and no pinned test identities: package.json has test and test:commands; scripts/ci-test.js runs all files only..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A86 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - TC04 Exploration: seeded, model-based runs over the navigation graph and inventory with random valid and invalid input; store the seed and action sequence with each failure. Assertion-free runs show stability, not function; destructive actions use synthetic accounts only. For shared objects, test creation, content replacement, metadata edits and deletion as owner, other user and signed-out; verify denials preserve bytes and ownership. Include privileged workers consuming caller-controlled object references.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: disposable VM to explore install, update, uninstall and GUI commands&gt; Seed 20261224: 60 dry-run cases over read-only commands, no crash or stack trace..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A87 — Evidence reuse and release decisions
 
@@ -800,48 +800,48 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A89 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - TC07 Case records: keep implementation and execution status as separate fields per stable case ID; a written or compiled test is not a pass. Results are append-only per revision, build and environment; another revision's result is stale until rerun. A retry never erases the first failure. Reuse existing tools, suites and registries before adding any (optional test-case-registry module).
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: owner decision on a stable test-case ID registry&gt; None exists; results are recorded per revision in evidence only..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A90 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - TC08 Assurance gates: executed, labeled evidence for static analysis, leak cycles (repeat the flow after warm-up; compare retained objects and handles by heap dump, never resident size alone), sanitizer or checked builds, clean emulator or simulator images, and dependency, secret and security scans. Rows name tool, version, argv, revision, exit and counts; an unavailable required gate is NOT-VERIFIED and keeps the verdict BLOCKED or CONDITIONAL. Full AG01-AG06 when included.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: approved static-analysis, security-scan and leak tooling&gt; Ran node --check on 132 files, secret scan, 0 dependencies. Verdict stays BLOCKED..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A91 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - Use this target for general software such as CLI tools, services, libraries and batch jobs. Establish language, runtime, supported hosts, interfaces and deployment model from project decisions and repository facts; do not assume a mobile app, browser UI or desktop GUI.
 
-Note: None.
-Evidence: None.
+Note: Recorded from repo facts: JavaScript, Node &gt;=20, CLI plus optional Python desktop GUI and installers; hosts Windows/macOS/Linux/WSL; distributed from Git..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A92 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - Trace approved requirements to public APIs, command interfaces, data formats and dependencies. Review backward compatibility, versioning, input validation, error propagation, resource cleanup and cancellation.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: approved requirements&gt; .dlw/FEATURES.yaml has features: [], so there is nothing approved to trace. Corrupt-input, exit-code and concurrency behaviour was tested; cancellation and resource cleanup were not reviewed..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A93 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - Review concurrency, persistence, authentication and network boundaries only where applicable. Keep credentials out of source, fixtures and logs; preserve host and project authorization controls.
 
-Note: None.
-Evidence: None.
+Note: Reviewed concurrency (8 parallel registrations kept), persistence (4 defects fixed, atomic-write gaps listed under A48), no auth of its own, network in update and official-docs research; secret scan clean..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A94 — Evidence reuse and release decisions
 
@@ -854,12 +854,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A95 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - Verify package contents, entry points, configuration defaults and upgrade/migration behavior for the declared consumers and environments. Publishing and deployment remain separate authorized actions.
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: macOS/Linux/WSL hosts and a clean machine for install verification&gt; Upgrade from v1.2.1/v1.3.0 checked on Windows..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A96 — Evidence reuse and release decisions
 
@@ -872,12 +872,12 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A97 — Evidence reuse and release decisions
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: blocked; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 - Specify supported runtime/OS and API/ABI/CLI/data-format versions. Test stdin/stdout/stderr/exit codes or service/library contracts, streaming/backpressure, concurrency, cancellation, dependency outages and resource cleanup as relevant. Exercise installation and upgrades from the last released package with retained data/configuration; inspect runtime traces and latency/resource trends on representative workloads. Keep external-service integration distinct from mocks and never use production load as a default benchmark. Run declared static analysis and dependency scans; across repeated requests or batches compare heap profiles and descriptor, thread and connection counts, and run sanitizers or race detectors where the language supports them (TC08).
 
-Note: None.
-Evidence: None.
+Note: &lt;PLACEHOLDER: other OS hosts, static-analysis and heap/handle tooling&gt; Exit codes, upgrade and latency sample ran on Windows only..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A98 — Detailed coverage and proof
 
@@ -899,57 +899,57 @@ Evidence: None.
 
 ### A100 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 3. Unchanged dependent behavior and shared contracts.
 
-Note: None.
-Evidence: None.
+Note: Dependents of changed modules mapped; their tests passed in the full run or, for one graph-query timing test, when rerun alone. Remaining failures: PowerShell policy and one startup timing test in untouched desktop code..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A101 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: None.
-Evidence: None.
+Note: npm test is not green (PowerShell execution policy and startup timing tests); new regression tests pass..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A102 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 5. Security, account and permission boundaries.
 
-Note: None.
-Evidence: None.
+Note: No accounts; sandbox-boundary tests pass, secret scan clean, restore can no longer write one tool backup over another tool file..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A103 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: not_applicable; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 6. Visual, locale, motion and accessibility changes.
 
-Note: None.
-Evidence: None.
+Note: git diff against b58cfc4 shows no GUI, template, locale or motion change; only restore CLI text output changed by one added line..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e).
 
 ### A104 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 7. Storage, upgrade and backup compatibility.
 
-Note: None.
-Evidence: None.
+Note: Upgrade, rollback, old-format backup and fault checks passed; regression tests in test/data-safety.test.js..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A105 — Detailed coverage and proof
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
 
 8. Trace/performance and regression obligations.
 
-Note: None.
-Evidence: None.
+Note: Regression obligation not met: npm test not green; no approved performance budget or retained trace..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A106 — Detailed coverage and proof
 
@@ -1119,3 +1119,43 @@ Evidence: None.
 - 2026-12-24T12:17:08.855Z | agent:claude | item | U-f948d33b-4979-45cb-9e09-230bb43a0a4e =&gt; pending: Needed to close G06. | No Snapshot
 - 2026-12-24T12:17:19.675Z | agent:claude | item | U-0adca2fb-3282-4666-a3c7-6806020d0d9a =&gt; pending: Needed to close RD06, RD09 and TC01. | No Snapshot
 - 2026-12-24T12:17:32.150Z | agent:claude | item | U-ab875888-fd04-44fb-9fc5-62b11372b2fd =&gt; pending: This PC is Restricted; the policy was left unchanged. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A1 =&gt; done: Read AGENTS.md, profile, FEATURES.yaml, ARCHITECTURE invariants, PROJECT_STRUCTURE.md, status/action.md human items and the open sheet items (FEATURES.yaml lists no approved features); diff since baseline b58cfc4 checked; scope and exclusions in evidence. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A5 =&gt; failed: Found and fixed 4 data-loss defects (tests in test/data-safety.test.js; upgrade/rollback from v1.2.1 and v1.3.0 pass). Still written directly, not atomically (static check, not fault-injected): lib/project-shell.js:53,58,69 (shell profile and records), lib/session.js:137 (ledger), lib/status.js:153, lib/models.js:103, lib/project-build.js:51. Recoverable last-good state is not shown for those. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A8 =&gt; failed: Layout, value-free out/variables.env (17 ASKAI_ names added) and ignored .env check out, but release evidence does not: SHA256SUMS.txt at tag v1.3.0 mismatches 4 of 281 files (AGENTS.md, docs/RELEASING.md, test/cli.test.js, test/v54.test.js). Regenerate with node scripts/sums.js before the next tag. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A9 =&gt; blocked: &lt;PLACEHOLDER: latency/load budgets and authorised target, screen-reader and visual acceptance of the desktop GUI, macOS/Linux/WSL hosts&gt; Ran: unit/CLI tests, fault, upgrade, fuzz, latency sample. Not run: load/soak, accessibility, visual. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A11 =&gt; done: Producing script tracked beside the evidence; evidence records source and log SHA-256 for the checked working tree. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A39 =&gt; blocked: &lt;PLACEHOLDER: person to check desktop GUI icons/graphics with a screen reader and reduced motion&gt; Ran: no Markdown image without alt text (git grep). | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A41 =&gt; not_applicable: Product generates no PDF reports: grep of askai.js and lib/ shows PDF only as markitdown input; shipped PDFs are documentation. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A43 =&gt; not_applicable: No microphone, speech recognition or read-aloud code (grep of askai.js, lib/, standalone/); askai.js:1766 only tells the host that chat dictation is enough. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A47 =&gt; blocked: &lt;PLACEHOLDER: interactive desktop session for before/after captures of the desktop GUI&gt; This change set alters no GUI or template file. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A48 =&gt; failed: Data inventory recorded. Still written directly, not atomically (static check, not fault-injected): lib/project-shell.js:53,58,69 (shell profile and records), lib/session.js:137 (ledger), lib/status.js:153, lib/models.js:103, lib/project-build.js:51. RPO/RTO only proposed. &lt;PLACEHOLDER: owner approval of RPO/RTO and backup retention&gt; | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A50 =&gt; not_applicable: No device or cloud import/export of user data: no import/export command and no Drive integration (grep of askai.js and lib/help.js). Local backup restore is covered under VM09. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A51 =&gt; blocked: &lt;PLACEHOLDER: owner confirmation of asset/font licences in shipped PDFs/PPTX/images&gt; Ran: 0 npm dependencies, secret-pattern scan (2 README anchor false positives only), no plain http URL in installers. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A52 =&gt; done: Stack from repo: Node &gt;=20 with node:test (official v20 docs checked), Python desktop GUI, PowerShell/sh installers. Nothing installed; unavailable lanes stated. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A54 =&gt; blocked: &lt;PLACEHOLDER: owner release approval, clean-machine staging smoke, static-analysis tool choice&gt; docs/RELEASING.md exists; rollback checked only in sandbox. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A55 =&gt; done: CHANGELOG updated; gen-docs --check passed; restore documented (docs/INSTALL.md section 12), releases in docs/RELEASING.md; results with revision/environment in evidence; human items already in status/action.md. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A66 =&gt; done: Dependency map refreshed (59 modules, 294 edges); consumers and covering tests of changed files and critical journeys recorded. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A72 =&gt; done: Targeted tests then full suite; existing test/budgets.json caps left unchanged; missing latency budget proposed; no assertion weakened or skipped. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A73 =&gt; failed: npm test still has failures (see evidence: PowerShell policy and startup timing). Seeded 60-case CLI fuzz and boundary/corrupt-input checks passed; no mutation testing. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A74 =&gt; blocked: &lt;PLACEHOLDER: installed Claude Code, Codex, Cursor and Antigravity CLIs with sandbox accounts&gt; Fake-runner tests, persistence, concurrency and version compatibility ran; no real-integration proof. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A75 =&gt; blocked: &lt;PLACEHOLDER: disposable machine or VM for real install/uninstall, offline and interrupted journeys&gt; Sandbox CLI journeys ran in npm test. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A76 =&gt; blocked: &lt;PLACEHOLDER: macOS, Linux and WSL hosts, or a CI run of the pushed revision&gt; Only Windows 11 x64 ran. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A77 =&gt; blocked: &lt;PLACEHOLDER: person with desktop session and screen reader, supported-language list&gt; No visual or accessibility inspection ran. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A78 =&gt; blocked: &lt;PLACEHOLDER: owner-approved CLI startup latency budget&gt; Measured version/help n=20 p50/p95 and one CPU profile (evidence); machine had 0.7 GB free; no true cold boot. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A80 =&gt; blocked: &lt;PLACEHOLDER: artifact signing/provenance decision and security reviewer owning residual risk&gt; Ran: fuzz with injection-like input, secret scan, sandbox boundary tests, 0 dependencies. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A81 =&gt; done: Synthetic data (hi/gu/mr text) from v1.2.1 and v1.3.0 read and restored by the new code, 9 files hash-unchanged after read commands, old release restores new backups, corrupt/newer registry refused. No schema migration or keys exist. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A85 =&gt; failed: No single entry point for smoke/changed/full/release runs and no pinned test identities: package.json has test and test:commands; scripts/ci-test.js runs all files only. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A86 =&gt; blocked: &lt;PLACEHOLDER: disposable VM to explore install, update, uninstall and GUI commands&gt; Seed 20261224: 60 dry-run cases over read-only commands, no crash or stack trace. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A89 =&gt; blocked: &lt;PLACEHOLDER: owner decision on a stable test-case ID registry&gt; None exists; results are recorded per revision in evidence only. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A90 =&gt; blocked: &lt;PLACEHOLDER: approved static-analysis, security-scan and leak tooling&gt; Ran node --check on 132 files, secret scan, 0 dependencies. Verdict stays BLOCKED. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A91 =&gt; done: Recorded from repo facts: JavaScript, Node &gt;=20, CLI plus optional Python desktop GUI and installers; hosts Windows/macOS/Linux/WSL; distributed from Git. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A92 =&gt; blocked: &lt;PLACEHOLDER: approved requirements&gt; .dlw/FEATURES.yaml has features: [], so there is nothing approved to trace. Corrupt-input, exit-code and concurrency behaviour was tested; cancellation and resource cleanup were not reviewed. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A93 =&gt; done: Reviewed concurrency (8 parallel registrations kept), persistence (4 defects fixed, atomic-write gaps listed under A48), no auth of its own, network in update and official-docs research; secret scan clean. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A95 =&gt; blocked: &lt;PLACEHOLDER: macOS/Linux/WSL hosts and a clean machine for install verification&gt; Upgrade from v1.2.1/v1.3.0 checked on Windows. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A97 =&gt; blocked: &lt;PLACEHOLDER: other OS hosts, static-analysis and heap/handle tooling&gt; Exit codes, upgrade and latency sample ran on Windows only. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A100 =&gt; done: Dependents of changed modules mapped; their tests passed in the full run or, for one graph-query timing test, when rerun alone. Remaining failures: PowerShell policy and one startup timing test in untouched desktop code. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A101 =&gt; failed: npm test is not green (PowerShell execution policy and startup timing tests); new regression tests pass. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A102 =&gt; done: No accounts; sandbox-boundary tests pass, secret scan clean, restore can no longer write one tool backup over another tool file. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A103 =&gt; not_applicable: git diff against b58cfc4 shows no GUI, template, locale or motion change; only restore CLI text output changed by one added line. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A104 =&gt; done: Upgrade, rollback, old-format backup and fault checks passed; regression tests in test/data-safety.test.js. | No Snapshot
+- 2026-12-24T16:45:35.455Z | agent:claude | item | A105 =&gt; failed: Regression obligation not met: npm test not green; no approved performance budget or retained trace. | No Snapshot

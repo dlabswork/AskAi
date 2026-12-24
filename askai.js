@@ -951,7 +951,7 @@ async function cmdRestore(o) {
   const stamp = o._[1];
   if (!stamp) {
     if (!stamps.length) { console.log('No backups yet.'); return 0; }
-    for (const s of stamps) console.log(`${s}   ${fs.readdirSync(path.join(ctx.paths.backups, s)).join(', ')}`);
+    for (const s of stamps) console.log(`${s}   ${fs.readdirSync(path.join(ctx.paths.backups, s)).filter(n => n !== cfg.SOURCES).join(', ')}`);
     console.log('\nRestore with: askai restore <stamp>');
     return 0;
   }
@@ -960,6 +960,14 @@ async function cmdRestore(o) {
   // Cursor's files share the backup folder by basename; they can only be put back where the Cursor directory is known.
   if (ctx.cursorPaths) { map['mcp.json'] = ctx.cursorPaths.mcp; map['hooks.json'] = ctx.cursorPaths.hooks; }
   const dir = path.join(ctx.paths.backups, stamp);
+  // The recorded source decides the target; a same-named file from another tool is never put over these. Older backups have no record.
+  const sources = cfg.readJson(path.join(dir, cfg.SOURCES));
+  const targets = Object.values(map);
+  for (const [n, rel] of Object.entries(sources)) {
+    const from = path.resolve(ctx.paths.backups, '..', '..', rel);
+    if (targets.includes(from)) map[n] = from;
+    else { delete map[n]; console.log(`Not restored by this command (copy by hand if wanted): ${n} from ${from}`); }
+  }
   const todo = fs.readdirSync(dir).filter(n => has(map, n));
   if (!todo.length) { console.error('nothing restorable in that backup'); return 1; }
   console.log(`Will restore: ${todo.map(n => `${n} -> ${map[n]}`).join('; ')}\nThe current files are backed up first.`);
