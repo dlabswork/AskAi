@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Software complete verification
 
-Prompt: software-testing; Platform: software; Revision: 116.
-Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-24T16:45:35.455Z; Last Completed Run: Never.
+Prompt: software-testing; Platform: software; Revision: 117.
+Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-24T18:43:45.848Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -440,12 +440,12 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433
 
 ### A49 — Steps
 
-Status: pending; Owner: ai; Updated: 2026-12-24T02:35:46.502Z.
+Status: done; Owner: ai; Updated: 2026-12-24T18:43:45.848Z.
 
 - RD02 Fault-test process death/crash, interrupted writes, corrupt/truncated/wrong-version imports, disk full, permission revocation, low memory, duplicate/reordered sync events, offline/reconnect, conflicting devices and app upgrades/rollback. Check record/attachment counts and content, not only successful exits. Recover without silent replacement or mixing one account/language's data into another's. Preserve failed evidence and repair only authorized data.
 
-Note: None.
-Evidence: None.
+Note: Ran: SIGKILL, V8 heap exhaustion (32 MB) and ENOSPC mid-write in test/data-safety.test.js (19 pass, 1 skip); checks.cjs faults (disk full, denied rename, truncated/newer-version imports, 8 concurrent writers) and upgrade/rollback rerun, failed=0. Offline init covered by project-analysis tests. No sync or accounts exist. Limits: disk full and permission denial are injected; system-wide low memory and power loss not simulated; symlink/mode test skipped on this PC; appends other than the session ledger not fault tested; full npm test not run..
+Evidence: test/evidence/dlw-agent-2026-12-24.md (dc3e48329ec09d5d7d7bdd67679073787f3bf3acf00e340e008a3f806db01264), test/data-safety.test.js (2da406733d642c2e4add49583c9788d3a72dd275b830f7b1f76c271c35fe211f), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A50 — Steps
 
@@ -1159,3 +1159,4 @@ Evidence: None.
 - 2026-12-24T16:45:35.455Z | agent:claude | item | A103 =&gt; not_applicable: git diff against b58cfc4 shows no GUI, template, locale or motion change; only restore CLI text output changed by one added line. | No Snapshot
 - 2026-12-24T16:45:35.455Z | agent:claude | item | A104 =&gt; done: Upgrade, rollback, old-format backup and fault checks passed; regression tests in test/data-safety.test.js. | No Snapshot
 - 2026-12-24T16:45:35.455Z | agent:claude | item | A105 =&gt; failed: Regression obligation not met: npm test not green; no approved performance budget or retained trace. | No Snapshot
+- 2026-12-24T18:43:45.848Z | agent:claude | item | A49 =&gt; done: Ran: SIGKILL, V8 heap exhaustion (32 MB) and ENOSPC mid-write in test/data-safety.test.js (19 pass, 1 skip); checks.cjs faults (disk full, denied rename, truncated/newer-version imports, 8 concurrent writers) and upgrade/rollback rerun, failed=0. Offline init covered by project-analysis tests. No sync or accounts exist. Limits: disk full and permission denial are injected; system-wide low memory and power loss not simulated; symlink/mode test skipped on this PC; appends other than the session ledger not fault tested; full npm test not run. | No Snapshot

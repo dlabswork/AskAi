@@ -228,7 +228,7 @@ P35     Status reconciliation, resume and human actions       executed        0 
 P36     Retrospective and catalogue evolution proposal        missing         -      -  -
 P44     AI opportunity and architecture design                missing         -      -  -
 P79     Multilingual and accessibility quality                missing         -      -  -
-P93     Software complete verification                        failed         38      8  -
+P93     Software complete verification                        failed         37      8  -
 
 C6  Shared Backend    0 of 10 executed    10 pending
 
