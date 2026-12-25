@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Software complete verification
 
-Prompt: software-testing; Platform: software; Revision: 122.
-Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-25T01:01:09.113Z; Last Completed Run: Never.
+Prompt: software-testing; Platform: software; Revision: 125.
+Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-25T03:39:28.793Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -656,11 +656,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433
 
 ### A73 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
+Status: done; Owner: ai; Updated: 2026-12-25T03:39:28.793Z.
 
 - VM01 Unit and component: rules, serialization, validation, null/empty/large inputs, boundaries, time zones/clocks, transitions and deterministic errors. Use bounded seeded property/fuzz/mutation tests; report surviving faults. Coverage alone proves no correctness.
 
-Note: Tests pass in CI (run 51697102183) and seeded 60-case CLI fuzz and boundary checks passed. No mutation testing was run..
+Note: fb76574: seeded mutation run on toml-lite, project-registry and todo, plus earlier CLI fuzz and boundary checks. After added tests toml-lite 20/20, project-registry 18/20 (2 equivalent), todo 7/20. Surviving faults reported in test/evidence/mutation-2026-12-25.md..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A74 — Evidence reuse and release decisions
@@ -764,11 +764,11 @@ Evidence: test/evidence/dlw-verification-2026-12-24.md (e2ea337ba4262c55f9f6319b
 
 ### A85 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
+Status: done; Owner: ai; Updated: 2026-12-25T02:57:25.468Z.
 
 - TC03 Runs: smoke, changed-area, regression, full and release share one entry point; manifest actual commands/exits. Pin expected test identities to that revision; account for unmatched selectors and count mismatches. Derive expectations from approved requirements. Bound case/suite durations; exclude manual hold/debug helpers from automatic discovery. Check availability before shared-environment changes; stop on contention, isolate runs and restore owned changes. Controlled clocks do not prove real elapsed-time/soak behavior. Prove fixture preconditions/cleanup; failed hooks mean unexecuted assertions.
 
-Note: No single entry point for smoke/changed/full/release runs and no pinned test identities: package.json has test and test:commands; scripts/ci-test.js runs all files only..
+Note: 05d8005 (CI run 51711801777 passed): node scripts/ci-test.js [full\|release\|changed\|smoke]; test files and count pinned in test/suite.json; each test time bounded; prints command and exit..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A86 — Evidence reuse and release decisions
@@ -944,11 +944,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433
 
 ### A105 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
+Status: blocked; Owner: ai; Updated: 2026-12-25T03:39:28.793Z.
 
 8. Trace/performance and regression obligations.
 
-Note: Tests pass in CI (run 51697102183). No approved performance budget or retained trace..
+Note: fb76574: timing trace and a proposed budget in test/evidence/perf-2026-12-25.md (status median 7.3 s in an empty home, others under 2.3 s). Waiting on the owner to approve the budget..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A106 — Detailed coverage and proof
@@ -1165,3 +1165,6 @@ Evidence: None.
 - 2026-12-25T01:01:09.113Z | agent:claude | item | A101 =&gt; done: CI run 51697102183 on 4ac7b6d: every job passed on Linux, Windows and macOS. | No Snapshot
 - 2026-12-25T01:01:09.113Z | agent:claude | item | A73 =&gt; failed: Tests pass in CI (run 51697102183) and seeded 60-case CLI fuzz and boundary checks passed. No mutation testing was run. | No Snapshot
 - 2026-12-25T01:01:09.113Z | agent:claude | item | A105 =&gt; failed: Tests pass in CI (run 51697102183). No approved performance budget or retained trace. | No Snapshot
+- 2026-12-25T02:57:25.468Z | agent:claude | item | A85 =&gt; done: 05d8005 (CI run 51711801777 passed): node scripts/ci-test.js [full\|release\|changed\|smoke]; test files and count pinned in test/suite.json; each test time bounded; prints command and exit. | No Snapshot
+- 2026-12-25T03:39:28.793Z | agent:claude | item | A73 =&gt; done: fb76574: seeded mutation run on toml-lite, project-registry and todo, plus earlier CLI fuzz and boundary checks. After added tests toml-lite 20/20, project-registry 18/20 (2 equivalent), todo 7/20. Surviving faults reported in test/evidence/mutation-2026-12-25.md. | No Snapshot
+- 2026-12-25T03:39:28.793Z | agent:claude | item | A105 =&gt; blocked: fb76574: timing trace and a proposed budget in test/evidence/perf-2026-12-25.md (status median 7.3 s in an empty home, others under 2.3 s). Waiting on the owner to approve the budget. | No Snapshot
