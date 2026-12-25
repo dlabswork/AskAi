@@ -7,7 +7,8 @@ async function scenario(source,options,verify){
   const dir=tmpHome(),ready=path.join(dir,'ready.json');
   const child=cp.spawn(process.execPath,['-e',source,ready],{stdio:'ignore'});
   try{await verify(desktop.waitForWindow(child,ready,{timeout:3000,settle:150,interval:5,...options}));assert.equal(fs.existsSync(ready),false);}
-  finally{if(child.exitCode===null && child.signalCode===null){const stopped=new Promise(resolve=>child.once('exit',resolve));child.kill();await stopped;}rm(dir);}
+  // waitForWindow unrefs a ready child; ref it again, or the event loop can end before its exit arrives.
+  finally{if(child.exitCode===null && child.signalCode===null){const stopped=new Promise(resolve=>child.once('exit',resolve));child.ref();child.kill();await stopped;}rm(dir);}
 }
 const announce='require("fs").writeFileSync(process.argv[1],JSON.stringify({ok:true}));';
 test('desktop rejects an exit before readiness with its exit status',async()=>{
@@ -34,7 +35,7 @@ test('desktop reports OS spawn failures separately from readiness failures',asyn
     await assert.rejects(desktop.waitForWindow(child,path.join(dir,'ready')),/process could not start.*ENOENT/);
   }finally{rm(dir);}
 });
-test('Windows setup prepares matching legacy GUI builds and preserves unrelated installs',{skip:process.platform!=='win32'},()=>{
+test('Windows setup prepares matching legacy GUI builds and preserves unrelated installs',{skip:process.platform!=='win32'?'Windows desktop build only':false},()=>{
   const dir=tmpHome();try{
     const app=path.join(dir,'.askai','app'),home=path.join(dir,'.claude'),legacy=path.join(home,'askai','app');
     const source=path.join(app,'standalone','desktop.cs'),other=path.join(legacy,'standalone','desktop.cs');
@@ -50,7 +51,7 @@ test('Windows setup prepares matching legacy GUI builds and preserves unrelated 
     ctx.sandbox=false;desktop.install(ctx);desktop.install(ctx,true);assert.ok(fs.existsSync(target),'removing shortcuts preserves build cache');
   }finally{rm(dir);}
 });
-test('Windows compilation permission failures identify the runtime and repair command without retrying',{skip:process.platform!=='win32'},()=>{
+test('Windows compilation permission failures identify the runtime and repair command without retrying',{skip:process.platform!=='win32'?'Windows desktop build only':false},()=>{
   const dir=tmpHome(),spawn=cp.spawnSync;try{
     write(path.join(dir,'standalone','desktop.cs'),'fixture source');let calls=0;
     cp.spawnSync=()=>{calls++;return {status:1,stdout:'error CS1567: Error generating Win32 resource: Access is denied.'};};
