@@ -15,7 +15,12 @@ test('desktop mode reports convertOnly from the manifest, honouring --claude-hom
   const home=tmpHome();
   try{
     assert.deepEqual(JSON.parse(cli(['desktop','mode','--claude-home',home]).out),{convertOnly:false});
-    assert.equal(cli(['install','--only','markitdown','--convert-only','--yes','--claude-home',home,'--no-desktop']).code,0);
+    // A stand-in markitdown on PATH: this test is about the manifest, and a real install needs a network and Python (neither on Alpine).
+    const bin=path.join(home,'stub-bin'),win=process.platform==='win32',stub=path.join(bin,win?'markitdown.cmd':'markitdown');
+    write(stub,win?'@exit /b 0\r\n':'#!/bin/sh\nexit 0\n');fs.chmodSync(stub,0o755);
+    // HOME: keeps the PATH entry install adds for the stand-in out of the real shell profile.
+    const env={PATH:bin+path.delimiter+process.env.PATH,HOME:home,USERPROFILE:home};
+    assert.equal(cli(['install','--only','markitdown','--convert-only','--yes','--claude-home',home,'--no-desktop'],{env}).code,0);
     assert.deepEqual(JSON.parse(cli(['desktop','mode','--claude-home',home]).out),{convertOnly:true});
   }finally{rm(home);}
 });

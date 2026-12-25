@@ -72,7 +72,8 @@ test('convert on a missing file is one clean line, not a MarkItDown traceback', 
   const home = tmpHome();
   try {
     const missing = path.join(home, 'nope.pdf');
-    const r = cli(['convert', missing]);
+    // Quiet: on Node 20 the once-a-day end-of-life notice would otherwise share stderr.
+    const r = cli(['convert', missing], { env: { ASKAI_QUIET: '1' } });
     assert.strictEqual(r.code, 1);
     assert.strictEqual((r.out + r.err).trim(), `${missing} not found.`);
   } finally { rm(home); }
