@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Repository and reference discovery
 
-Prompt: P01; Platform: all; Revision: 47.
-Created: 2026-12-23T17:34:53.755Z; Updated: 2026-12-24T16:45:13.253Z; Last Completed Run: Never.
+Prompt: P01; Platform: all; Revision: 48.
+Created: 2026-12-23T17:34:53.755Z; Updated: 2026-12-25T01:01:09.113Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -44,11 +44,11 @@ Evidence: None.
 
 ### A5 — P01 Repository and reference discovery: [Project Name]
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:13.253Z.
+Status: done; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
 
 - G05 Data safety and trust: treat zero silent user-data loss as an acceptance requirement, not an unprovable guarantee. Preserve data and settings through crashes, upgrades, migrations and failed imports. After the first deployment, every later release, including a small update, must still show the data a person already saved on a website, Android, iOS, desktop, or any other application they use. If a change would drop, reset, hide, or fail to open that data, highlight it as a finding in the investigation, the review, and the deployment prompt. It does not pass. Validate before committing, retain recoverable last-good state and test backup restoration. Never repair a bug by wiping user data or using destructive migration fallbacks. Protect account isolation, secrets, sessions, logs, exports, retention and copyright/licensing throughout.
 
-Note: Found and fixed 4 data-loss defects (tests in test/data-safety.test.js; upgrade/rollback from v1.2.1 and v1.3.0 pass). Still written directly, not atomically (static check, not fault-injected): lib/project-shell.js:53,58,69 (shell profile and records), lib/session.js:137 (ledger), lib/status.js:153, lib/models.js:103, lib/project-build.js:51. Recoverable last-good state is not shown for those..
+Note: Data-loss defects fixed (test/data-safety.test.js; upgrade and rollback from v1.2.1 and v1.3.0 pass). The files listed earlier now use atomic writes; 9c33c6e covers the quota plan file and adds an interrupted-write test. Caches and markers that can be rebuilt are still written directly..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A6 — P01 Repository and reference discovery: [Project Name]
@@ -469,3 +469,4 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (875
 - 2026-12-24T16:45:13.253Z | agent:claude | item | A9 =&gt; blocked: &lt;PLACEHOLDER: latency/load budgets and authorised target, screen-reader and visual acceptance of the desktop GUI, macOS/Linux/WSL hosts&gt; Ran: unit/CLI tests, fault, upgrade, fuzz, latency sample. Not run: load/soak, accessibility, visual. | No Snapshot
 - 2026-12-24T16:45:13.253Z | agent:claude | item | A11 =&gt; done: Producing script tracked beside the evidence; evidence records source and log SHA-256 for the checked working tree. | No Snapshot
 - 2026-12-24T16:45:13.253Z | agent:claude | item | A21 =&gt; done: git diff against baseline b58cfc4 reviewed; fixes and decisions listed separately in evidence; no UI renders changed; project has no lockfile. | No Snapshot
+- 2026-12-25T01:01:09.113Z | agent:claude | item | A5 =&gt; done: Data-loss defects fixed (test/data-safety.test.js; upgrade and rollback from v1.2.1 and v1.3.0 pass). The files listed earlier now use atomic writes; 9c33c6e covers the quota plan file and adds an interrupted-write test. Caches and markers that can be rebuilt are still written directly. | No Snapshot

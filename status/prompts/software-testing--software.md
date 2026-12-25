@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Software complete verification
 
-Prompt: software-testing; Platform: software; Revision: 117.
-Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-24T18:43:45.848Z; Last Completed Run: Never.
+Prompt: software-testing; Platform: software; Revision: 122.
+Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-25T01:01:09.113Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -44,11 +44,11 @@ Evidence: None.
 
 ### A5 — P34 Delta review and regression planning: [Project Name]
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
+Status: done; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
 
 - G05 Data safety and trust: treat zero silent user-data loss as an acceptance requirement, not an unprovable guarantee. Preserve data and settings through crashes, upgrades, migrations and failed imports. After the first deployment, every later release, including a small update, must still show the data a person already saved on a website, Android, iOS, desktop, or any other application they use. If a change would drop, reset, hide, or fail to open that data, highlight it as a finding in the investigation, the review, and the deployment prompt. It does not pass. Validate before committing, retain recoverable last-good state and test backup restoration. Never repair a bug by wiping user data or using destructive migration fallbacks. Protect account isolation, secrets, sessions, logs, exports, retention and copyright/licensing throughout.
 
-Note: Found and fixed 4 data-loss defects (tests in test/data-safety.test.js; upgrade/rollback from v1.2.1 and v1.3.0 pass). Still written directly, not atomically (static check, not fault-injected): lib/project-shell.js:53,58,69 (shell profile and records), lib/session.js:137 (ledger), lib/status.js:153, lib/models.js:103, lib/project-build.js:51. Recoverable last-good state is not shown for those..
+Note: Data-loss defects fixed (test/data-safety.test.js; upgrade and rollback from v1.2.1 and v1.3.0 pass). The files listed earlier now use atomic writes; 9c33c6e covers the quota plan file and adds an interrupted-write test. Caches and markers that can be rebuilt are still written directly..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A6 — P34 Delta review and regression planning: [Project Name]
@@ -431,11 +431,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433
 
 ### A48 — Steps
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
+Status: blocked; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
 
 - RD01 Inventory all user data, attachments, settings, history and account-scoped caches. Define ownership, schema versions, retention, backup/restore and realistic RPO/RTO targets. Use transactional or atomic writes and recoverable migrations; retain the previous valid state until the replacement is validated. Synchronization is not a backup. No factory reset, destructive migration or deletion of the sole valid backup as an error-recovery shortcut.
 
-Note: Data inventory recorded. Still written directly, not atomically (static check, not fault-injected): lib/project-shell.js:53,58,69 (shell profile and records), lib/session.js:137 (ledger), lib/status.js:153, lib/models.js:103, lib/project-build.js:51. RPO/RTO only proposed. &lt;PLACEHOLDER: owner approval of RPO/RTO and backup retention&gt;.
+Note: Data inventory recorded and the listed files write atomically. RPO/RTO are only proposed. &lt;PLACEHOLDER: owner approval of RPO/RTO and backup retention&gt;.
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A49 — Steps
@@ -656,11 +656,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433
 
 ### A73 — Evidence reuse and release decisions
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
 
 - VM01 Unit and component: rules, serialization, validation, null/empty/large inputs, boundaries, time zones/clocks, transitions and deterministic errors. Use bounded seeded property/fuzz/mutation tests; report surviving faults. Coverage alone proves no correctness.
 
-Note: npm test still has failures (see evidence: PowerShell policy and startup timing). Seeded 60-case CLI fuzz and boundary/corrupt-input checks passed; no mutation testing..
+Note: Tests pass in CI (run 51697102183) and seeded 60-case CLI fuzz and boundary checks passed. No mutation testing was run..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A74 — Evidence reuse and release decisions
@@ -908,11 +908,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433
 
 ### A101 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
+Status: done; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
 
 4. Functional, negative and state-transition correctness.
 
-Note: npm test is not green (PowerShell execution policy and startup timing tests); new regression tests pass..
+Note: CI run 51697102183 on 4ac7b6d: every job passed on Linux, Windows and macOS..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A102 — Detailed coverage and proof
@@ -944,11 +944,11 @@ Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433
 
 ### A105 — Detailed coverage and proof
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
+Status: failed; Owner: ai; Updated: 2026-12-25T01:01:09.113Z.
 
 8. Trace/performance and regression obligations.
 
-Note: Regression obligation not met: npm test not green; no approved performance budget or retained trace..
+Note: Tests pass in CI (run 51697102183). No approved performance budget or retained trace..
 Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
 
 ### A106 — Detailed coverage and proof
@@ -1160,3 +1160,8 @@ Evidence: None.
 - 2026-12-24T16:45:35.455Z | agent:claude | item | A104 =&gt; done: Upgrade, rollback, old-format backup and fault checks passed; regression tests in test/data-safety.test.js. | No Snapshot
 - 2026-12-24T16:45:35.455Z | agent:claude | item | A105 =&gt; failed: Regression obligation not met: npm test not green; no approved performance budget or retained trace. | No Snapshot
 - 2026-12-24T18:43:45.848Z | agent:claude | item | A49 =&gt; done: Ran: SIGKILL, V8 heap exhaustion (32 MB) and ENOSPC mid-write in test/data-safety.test.js (19 pass, 1 skip); checks.cjs faults (disk full, denied rename, truncated/newer-version imports, 8 concurrent writers) and upgrade/rollback rerun, failed=0. Offline init covered by project-analysis tests. No sync or accounts exist. Limits: disk full and permission denial are injected; system-wide low memory and power loss not simulated; symlink/mode test skipped on this PC; appends other than the session ledger not fault tested; full npm test not run. | No Snapshot
+- 2026-12-25T01:01:09.113Z | agent:claude | item | A5 =&gt; done: Data-loss defects fixed (test/data-safety.test.js; upgrade and rollback from v1.2.1 and v1.3.0 pass). The files listed earlier now use atomic writes; 9c33c6e covers the quota plan file and adds an interrupted-write test. Caches and markers that can be rebuilt are still written directly. | No Snapshot
+- 2026-12-25T01:01:09.113Z | agent:claude | item | A48 =&gt; blocked: Data inventory recorded and the listed files write atomically. RPO/RTO are only proposed. &lt;PLACEHOLDER: owner approval of RPO/RTO and backup retention&gt; | No Snapshot
+- 2026-12-25T01:01:09.113Z | agent:claude | item | A101 =&gt; done: CI run 51697102183 on 4ac7b6d: every job passed on Linux, Windows and macOS. | No Snapshot
+- 2026-12-25T01:01:09.113Z | agent:claude | item | A73 =&gt; failed: Tests pass in CI (run 51697102183) and seeded 60-case CLI fuzz and boundary checks passed. No mutation testing was run. | No Snapshot
+- 2026-12-25T01:01:09.113Z | agent:claude | item | A105 =&gt; failed: Tests pass in CI (run 51697102183). No approved performance budget or retained trace. | No Snapshot
