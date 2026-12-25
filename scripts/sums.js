@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Hash clean-checkout bytes according to .gitattributes, independently of local newline differences.
-// Run it before tagging a release: node scripts/sums.js
+// Run it before tagging a release: node scripts/sums.js (--check compares without writing).
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto'); const cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
 function checkoutBytes(data,attrs={}) {
@@ -14,14 +14,17 @@ function attributes(root,files) {
   if(result.status!==0)throw Error('Cannot read Git attributes for checksum generation.');
   const values=result.stdout.split('\0'),out=new Map();for(let i=0;i+2<values.length;i+=3){const [file,key,value]=values.slice(i,i+3);if(!out.has(file))out.set(file,{});out.get(file)[key]=value;}return out;
 }
-function generate(root=ROOT) {
+function generate(root=ROOT,check=false) {
   let files;const g=cp.spawnSync('git',['-C',root,'ls-files','-z'],{encoding:'utf8'});
   if(g.status===0&&g.stdout)files=g.stdout.split('\0').filter(Boolean);
   else {files=[];const walk=d=>{for(const n of fs.readdirSync(path.join(root,d))){if(n==='.git'||n==='node_modules'||n==='desktop-bin')continue;const r=d?`${d}/${n}`:n;if(fs.statSync(path.join(root,r)).isDirectory())walk(r);else files.push(r);}};walk('');}
   files=files.filter(f=>f!=='SHA256SUMS.txt'&&fs.existsSync(path.join(root,f))).sort();
   const attrs=g.status===0?attributes(root,files):new Map();
   const lines=files.map(f=>`${crypto.createHash('sha256').update(checkoutBytes(fs.readFileSync(path.join(root,f)),attrs.get(f))).digest('hex')}  ${f}`);
-  fs.writeFileSync(path.join(root,'SHA256SUMS.txt'),lines.join('\n')+'\n');return files.length;
+  const out=path.join(root,'SHA256SUMS.txt'),text=lines.join('\n')+'\n';
+  if(!check)fs.writeFileSync(out,text);
+  else if(!fs.existsSync(out)||fs.readFileSync(out,'utf8').replace(/\r\n/g,'\n')!==text)throw Error('SHA256SUMS.txt is out of date: run node scripts/sums.js');
+  return files.length;
 }
-if(require.main===module)console.log(`SHA256SUMS.txt: ${generate()} files (clean-checkout bytes)`);
+if(require.main===module)try{console.log(`SHA256SUMS.txt: ${generate(ROOT,process.argv.includes('--check'))} files (clean-checkout bytes)`);}catch(error){console.error(error.message);process.exitCode=1;}
 module.exports={checkoutBytes,attributes,generate};
