@@ -4,6 +4,7 @@ AskAI follows semantic versioning from 1.0.0 (see [RELEASING.md](RELEASING.md)).
 
 ## Unreleased
 
+- Development: `node scripts/ci-test.js [full|release|changed|smoke]` is the one entry point for test runs; `test/suite.json` pins the test files and test count, and each test is time bounded. `node scripts/sums.js --check` compares checksums without writing.
 - Fixed data loss: same-named files from different tools (settings.json, hooks.json, mcp.json) now keep separate backup copies, and `askai restore` puts a copy back only on the file it came from. Older backups restore as before.
 - Fixed data loss: `askai plugins install context7` and `askai mcp on|off` no longer replace a configuration file they cannot parse.
 - MCP configuration and the todo list are now written atomically, so an interrupted write keeps the previous file.

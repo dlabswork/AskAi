@@ -52,3 +52,4 @@ Make AI coding subscriptions last longer: installs and wires up existing token-s
 
 - Type stays `other`. `package.json` `bin.askai` is `askai.js`: a Node CLI, not a website, backend, or library.
 - No build script. Checks are `npm test` and `npm run test:commands`.
+- `node scripts/ci-test.js [full|release|changed|smoke]` is the gated run; add new test files and update the test count in `test/suite.json`.
