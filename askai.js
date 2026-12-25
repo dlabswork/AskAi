@@ -1209,8 +1209,6 @@ async function cmdConvert(o) {
   if (o._[1] === 'scan') { console.log(require('./lib/daily').scanOffice(projectDir(o), o)); return 0; }
   const src = o._[1];
   if (!src) { console.log('askai convert <file|url> [--out file.md]: PDF, Word, PowerPoint, Excel, HTML, YouTube URL -> Markdown (Microsoft MarkItDown, local)'); return 1; }
-  const converter=ctx.which('markitdown') || comps.uvToolExe(ctx,'markitdown');
-  if (!converter) { console.log('MarkItDown is not installed: askai install --only markitdown (or --profile docs). Videos other than YouTube need a transcriber first (graphifyy[video] or Whisper).'); return 1; }
   const isUrl = /^https?:\/\//.test(src);
   const isYoutube = isUrl && /(?:youtube\.com|youtu\.be)/i.test(src);
   let resolvedSrc = src;
@@ -1221,6 +1219,8 @@ async function cmdConvert(o) {
   }
   if (!isUrl && !fs.existsSync(resolvedSrc)) { console.log(`${resolvedSrc} not found.`); return 1; }
   if (!isUrl && /\.md$/i.test(resolvedSrc)) { console.log(`${resolvedSrc} is already Markdown.`); return 0; }
+  const converter=ctx.which('markitdown') || comps.uvToolExe(ctx,'markitdown');
+  if (!converter) { console.log('MarkItDown is not installed: askai install --only markitdown (or --profile docs). Videos other than YouTube need a transcriber first (graphifyy[video] or Whisper).'); return 1; }
   const out = o.out || path.join(projectDir(o), 'docs', 'ai', 'inputs', `${(isUrl ? resolvedSrc.replace(/^https?:\/\//, '').replace(/[^\w.-]+/g, '_') : path.basename(resolvedSrc, path.extname(resolvedSrc))).slice(0, 80)}.md`);
   if (fs.existsSync(out)) { console.log(`${out} exists; choose another --out`); return 1; }
   fs.mkdirSync(path.dirname(out), { recursive: true });
