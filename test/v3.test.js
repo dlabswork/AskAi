@@ -387,3 +387,13 @@ test('3.1: doctor flags a CLAUDE.md over 200 lines and survives an unreadable se
   write(ctx.paths.settings, '{ broken');
   assert.ok(status.doctor(ctx).some(r => r.id === 'settings' && r.level === 'fail'));
 }));
+
+test('toml-lite: a table with settings or no such table is left alone, and blank lines stay where they were', () => {
+  const full = '[t]\nkey = 1\n';
+  assert.deepStrictEqual(toml.removeTableIfEmpty(full, 't'), { text: full, changed: false });
+  assert.deepStrictEqual(toml.removeTableIfEmpty(full, 'absent'), { text: full, changed: false });
+  assert.deepStrictEqual(toml.removeTableIfEmpty('a = 1\n\n[t]\n# note\n', 't'), { text: 'a = 1\n', changed: true });
+  assert.strictEqual(toml.setIfAbsent('a = 1\n\n[t]\n', 'b', 2).text, 'a = 1\nb = 2\n\n[t]\n');
+  assert.strictEqual(toml.setIfAbsent('[t]\na = 1\n\n[u]\n', 'b', 2, 't').text, '[t]\na = 1\nb = 2\n\n[u]\n');
+  assert.strictEqual(toml.setIfAbsent('a = 1\n\n\n', 'k', 1, 't').text, 'a = 1\n\n[t]\nk = 1\n');
+});
