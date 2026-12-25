@@ -195,3 +195,16 @@ test('an event recorded after a torn ledger append is still readable', () => {
     assert.match(fs.readFileSync(ledger, 'utf8'), /\{"ts":"2","ev\n/, 'the torn line is kept as evidence');
   } finally { h.rm(d); }
 });
+
+test('an interrupted write leaves the last good file in place', () => {
+  const cfg = require('../lib/claude-config');
+  const fs = require('fs'), path = require('path'), os = require('os');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'askai-atomic-'));
+  const file = path.join(dir, 'settings.json'), rename = fs.renameSync;
+  try {
+    cfg.writeAtomic(file, 'old');
+    fs.renameSync = () => { throw new Error('interrupted'); };
+    assert.throws(() => cfg.writeAtomic(file, 'new'), /interrupted/);
+    assert.equal(fs.readFileSync(file, 'utf8'), 'old');
+  } finally { fs.renameSync = rename; fs.rmSync(dir, { recursive: true, force: true }); }
+});
