@@ -133,3 +133,36 @@ test('concurrent registrations keep every alias and an initialized legacy folder
   await Promise.all(jobs);
   assert.equal(Object.keys(registry.read(config).projects).length, 6);
 }));
+
+test('an invalid registry is rejected and never overwritten', () => fixture(({ config, a }) => {
+  fs.mkdirSync(config, { recursive: true });
+  const file = registry.file(config);
+  for (const data of [null, { version: 2, projects: {} }, { version: 1 }, { version: 1, projects: [] }, { version: 1, projects: 'x' }, { version: 1, projects: 5 },
+    { version: 1, projects: { 'bad name': a } }, { version: 1, projects: { alpha: 5 } }, { version: 1, projects: { alpha: 'relative' } },
+    { version: 1, projects: {}, default: 'missing' }]) {
+    const text = JSON.stringify(data);
+    fs.writeFileSync(file, text);
+    assert.throws(() => registry.read(config), /project registry is invalid/, text);
+    assert.throws(() => registry.register(config, 'beta', a), /project registry is invalid/, text);
+    assert.equal(fs.readFileSync(file, 'utf8'), text);
+  }
+}));
+
+test('rename keeps the default, nested folders resolve and unknown names fail', () => fixture(({ root, config, a, b }) => {
+  registry.register(config, 'alpha', a);
+  registry.register(config, 'beta', b);
+  registry.setDefault(config, 'alpha');
+  registry.rename(config, 'beta', 'delta');
+  assert.equal(registry.read(config).default, 'alpha');
+  registry.rename(config, 'alpha', 'gamma');
+  assert.equal(registry.read(config).default, 'gamma');
+  assert.throws(() => registry.setDefault(config, 'nothing'), /unknown project "nothing"/);
+  registry.setDefault(config, null);
+  assert.equal(registry.read(config).default, null);
+  const nested = path.join(a, 'src', 'deep');
+  fs.mkdirSync(nested, { recursive: true });
+  assert.equal(registry.resolve(config, undefined, nested, '').name, 'gamma');
+  for (const bad of [path.join(root, 'nope'), 'sub/nope', 'sub\\nope'])
+    assert.throws(() => registry.resolve(config, bad), /is not a directory/, bad);
+  assert.throws(() => registry.resolve(config, 'nopename'), /unknown project "nopename"/);
+}));
