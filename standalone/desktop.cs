@@ -327,6 +327,8 @@ internal sealed class AskWindow : Form {
             commands.SelectedItem="start";if(optionRows.Count!=VisibleOptions.Count()||!environments.Enabled)throw new Exception("Required options missing");
             commands.SelectedItem="mcp";actions.SelectedIndex=variants.Select(v=>TextOf(v,"label")).ToList().IndexOf("confirm");if(fields.Count!=1||optionRows.Count!=VisibleOptions.Count())throw new Exception("MCP confirm fields missing");
             commands.SelectedItem="update";var dry=optionRows.First(row=>row.Flag=="dry-run");if(ControlValue(dry.Value)!="false")throw new Exception("Auto-shown boolean option must default to false, not silently enable --dry-run");if(((System.Collections.IEnumerable)CommandRequest()["options"]).Cast<Dictionary<string,object>>().Any(row=>TextOf(row,"flag")=="dry-run"))throw new Exception("Dry-run must stay off until chosen");
+            // Control.Visible is always false on a form that was never shown, so show it (transparent) with the Commands tab selected.
+            Opacity=0;ShowInTaskbar=false;Show();tabs.SelectedIndex=1;
             commands.SelectedItem="status";if(actions.Visible)throw new Exception("Single-action command still shows Action");
             commands.SelectedItem="mcp";if(!actions.Visible)throw new Exception("Multi-action command hides Action");
             commands.SelectedItem="project";if(!fieldsPanel.Controls.Cast<Control>().SelectMany(row=>row.Controls.OfType<Button>()).Any(button=>button.Text=="Choose Folder"))throw new Exception("Directory argument has no folder picker");

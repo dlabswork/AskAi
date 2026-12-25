@@ -160,17 +160,19 @@ test('Windows CLI requests a visible window, preserves quoted paths and returns 
   assert.match(decoded, /'C:\\AskAI\\askai.js' cli$/);
 });
 
-test('terminal editing handles Backspace and DEL before category help, including after a command', () => {
+test('terminal editing handles Backspace and DEL before category help, including after a command', () => withHome(root => {
   const cp = require('child_process');
+  // An initialized folder, so the "run askai init now?" question does not consume the piped input (a fresh checkout has no .ai-work).
+  write(path.join(root, '.ai-work', 'askai-init.json'), '{}');
   const script = `Object.defineProperty(process.stdin, 'isTTY', {value:true}); process.stdin.setRawMode=()=>{}; process.argv=[process.execPath,${JSON.stringify(path.join(__dirname, '..', 'askai.js'))},'cli']; require(${JSON.stringify(path.join(__dirname, '..', 'askai.js'))}).main();`;
   const r = cp.spawnSync(process.execPath, ['-e', script], {
-    env: { ...process.env, TERM: 'dumb' },
+    cwd: root, env: { ...process.env, TERM: 'dumb' },
     input: 'version\nhelp category systemx\b\nhelp category systemx\x7f\nexit\n', encoding: 'utf8', timeout: 10000,
   });
   assert.strictEqual(r.status, 0, r.stderr);
   assert.strictEqual((r.stdout.match(/System \(shell, CLI & environment\)/g) || []).length, 2);
   assert.doesNotMatch(r.stdout, /No help category/);
-});
+}));
 
 test('CLI shows an init command for its current uninitialized folder without writing files', () => withHome(root => {
   const cp = require('child_process');
