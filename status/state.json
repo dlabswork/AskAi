@@ -8,9 +8,9 @@
       "platform": "all",
       "title": "Repository and reference discovery",
       "source_digest": "86fa791116e5b130765e2df8fdf8dda52309e4bbaa7636692d103ecafec485c7",
-      "revision": 48,
+      "revision": 49,
       "created_at": "2026-12-23T17:34:53.755Z",
-      "updated_at": "2026-12-25T01:01:09.113Z",
+      "updated_at": "2026-12-29T15:12:39.598Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -125,18 +125,18 @@
           "text": "- G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/<platform>/<version>/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.",
           "state": "failed",
           "owner": "ai",
-          "note": "Layout, value-free out/variables.env (17 ASKAI_ names added) and ignored .env check out, but release evidence does not: SHA256SUMS.txt at tag v1.3.0 mismatches 4 of 281 files (AGENTS.md, docs/RELEASING.md, test/cli.test.js, test/v54.test.js). Regenerate with node scripts/sums.js before the next tag.",
+          "note": "Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release.",
           "evidence": [
-            {
-              "path": "test/evidence/dlw-agent-2026-12-24.md",
-              "digest": "9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e"
-            },
             {
               "path": "test/evidence/dlw-agent-2026-12-24-checks.cjs",
               "digest": "1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed"
+            },
+            {
+              "path": "test/evidence/dlw-machine-2026-12-29.md",
+              "digest": "13decd3529e335638633af3d98a57346aa95c3f40eb3e96bad9af72893277653"
             }
           ],
-          "updated_at": "2026-12-24T16:45:13.253Z",
+          "updated_at": "2026-12-29T15:12:39.598Z",
           "custom": false
         },
         {
@@ -1235,6 +1235,16 @@
           },
           "action": "item",
           "note": "A5 => done: Data-loss defects fixed (test/data-safety.test.js; upgrade and rollback from v1.2.1 and v1.3.0 pass). The files listed earlier now use atomic writes; 9c33c6e covers the quota plan file and adds an interrupted-write test. Caches and markers that can be rebuilt are still written directly.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-29T15:12:39.598Z",
+          "actor": {
+            "type": "agent",
+            "id": "codex"
+          },
+          "action": "item",
+          "note": "A8 => failed: Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release.",
           "snapshot": null
         }
       ]
@@ -3264,9 +3274,9 @@
       "platform": "software",
       "title": "Software complete verification",
       "source_digest": "fa73af714b146a795d7e919c5715334ee9350baee1bb476504c4554aad457ecc",
-      "revision": 125,
+      "revision": 128,
       "created_at": "2026-12-24T02:35:46.502Z",
-      "updated_at": "2026-12-25T03:39:28.793Z",
+      "updated_at": "2026-12-29T15:12:39.598Z",
       "last_run_at": null,
       "checkpoint": null,
       "items": [
@@ -3376,18 +3386,18 @@
           "text": "- G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/<platform>/<version>/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.",
           "state": "failed",
           "owner": "ai",
-          "note": "Layout, value-free out/variables.env (17 ASKAI_ names added) and ignored .env check out, but release evidence does not: SHA256SUMS.txt at tag v1.3.0 mismatches 4 of 281 files (AGENTS.md, docs/RELEASING.md, test/cli.test.js, test/v54.test.js). Regenerate with node scripts/sums.js before the next tag.",
+          "note": "Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release.",
           "evidence": [
-            {
-              "path": "test/evidence/dlw-agent-2026-12-24.md",
-              "digest": "9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e"
-            },
             {
               "path": "test/evidence/dlw-agent-2026-12-24-checks.cjs",
               "digest": "1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed"
+            },
+            {
+              "path": "test/evidence/dlw-machine-2026-12-29.md",
+              "digest": "13decd3529e335638633af3d98a57346aa95c3f40eb3e96bad9af72893277653"
             }
           ],
-          "updated_at": "2026-12-24T16:45:35.455Z",
+          "updated_at": "2026-12-29T15:12:39.598Z",
           "custom": false
         },
         {
@@ -4983,6 +4993,22 @@
           "evidence": [],
           "custom": true,
           "updated_at": "2026-12-24T12:17:32.150Z"
+        },
+        {
+          "id": "U-68dd226f-3727-4437-b789-8718a2387e81",
+          "category": "Machine verification",
+          "text": "Record the 2026-12-29 machine verification result and remaining blockers.",
+          "state": "blocked",
+          "owner": "ai",
+          "note": "Full local suite: 613 passed, 2 blocked by Windows PowerShell policy, 16 skipped. Current GitHub CI passed all 14 jobs.",
+          "evidence": [
+            {
+              "path": "test/evidence/dlw-machine-2026-12-29.md",
+              "digest": "13decd3529e335638633af3d98a57346aa95c3f40eb3e96bad9af72893277653"
+            }
+          ],
+          "custom": true,
+          "updated_at": "2026-12-29T15:12:39.598Z"
         }
       ],
       "history": [
@@ -6234,6 +6260,36 @@
           },
           "action": "item",
           "note": "A105 => blocked: fb76574: timing trace and a proposed budget in test/evidence/perf-2026-12-25.md (status median 7.3 s in an empty home, others under 2.3 s). Waiting on the owner to approve the budget.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-29T15:10:40.099Z",
+          "actor": {
+            "type": "agent",
+            "id": "codex"
+          },
+          "action": "item",
+          "note": "U-68dd226f-3727-4437-b789-8718a2387e81 => blocked: Full local suite: 613 passed, 2 blocked by Windows PowerShell policy, 16 skipped. Current GitHub CI passed all 15 jobs.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-29T15:12:39.598Z",
+          "actor": {
+            "type": "agent",
+            "id": "codex"
+          },
+          "action": "item",
+          "note": "A8 => failed: Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release.",
+          "snapshot": null
+        },
+        {
+          "at": "2026-12-29T15:12:39.598Z",
+          "actor": {
+            "type": "agent",
+            "id": "codex"
+          },
+          "action": "item",
+          "note": "A116 => blocked: Full local suite: 613 passed, 2 blocked by Windows PowerShell policy, 16 skipped. Current GitHub CI passed all 14 jobs.",
           "snapshot": null
         }
       ]

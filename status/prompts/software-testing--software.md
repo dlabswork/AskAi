@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Software complete verification
 
-Prompt: software-testing; Platform: software; Revision: 125.
-Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-25T03:39:28.793Z; Last Completed Run: Never.
+Prompt: software-testing; Platform: software; Revision: 128.
+Created: 2026-12-24T02:35:46.502Z; Updated: 2026-12-29T15:12:39.598Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -71,12 +71,12 @@ Evidence: test/evidence/dlw-checks-2026-12-24.md (be9c343648be2a774951d1c6e2592b
 
 ### A8 — P34 Delta review and regression planning: [Project Name]
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:35.455Z.
+Status: failed; Owner: ai; Updated: 2026-12-29T15:12:39.598Z.
 
 - G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/&lt;platform&gt;/&lt;version&gt;/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.
 
-Note: Layout, value-free out/variables.env (17 ASKAI_ names added) and ignored .env check out, but release evidence does not: SHA256SUMS.txt at tag v1.3.0 mismatches 4 of 281 files (AGENTS.md, docs/RELEASING.md, test/cli.test.js, test/v54.test.js). Regenerate with node scripts/sums.js before the next tag..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
+Note: Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release..
+Evidence: test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed), test/evidence/dlw-machine-2026-12-29.md (13decd3529e335638633af3d98a57346aa95c3f40eb3e96bad9af72893277653).
 
 ### A9 — P34 Delta review and regression planning: [Project Name]
 
@@ -1041,6 +1041,15 @@ Run the two Windows shortcut tests on a PC whose execution policy allows local s
 Note: This PC is Restricted; the policy was left unchanged..
 Evidence: None.
 
+### A116 — Machine verification
+
+Status: blocked; Owner: ai; Updated: 2026-12-29T15:12:39.598Z.
+
+Record the 2026-12-29 machine verification result and remaining blockers.
+
+Note: Full local suite: 613 passed, 2 blocked by Windows PowerShell policy, 16 skipped. Current GitHub CI passed all 14 jobs..
+Evidence: test/evidence/dlw-machine-2026-12-29.md (13decd3529e335638633af3d98a57346aa95c3f40eb3e96bad9af72893277653).
+
 ## History
 
 - 2026-12-24T02:35:46.502Z | agent:claude | track | Checklist created. | No Snapshot
@@ -1168,3 +1177,6 @@ Evidence: None.
 - 2026-12-25T02:57:25.468Z | agent:claude | item | A85 =&gt; done: 05d8005 (CI run 51711801777 passed): node scripts/ci-test.js [full\|release\|changed\|smoke]; test files and count pinned in test/suite.json; each test time bounded; prints command and exit. | No Snapshot
 - 2026-12-25T03:39:28.793Z | agent:claude | item | A73 =&gt; done: fb76574: seeded mutation run on toml-lite, project-registry and todo, plus earlier CLI fuzz and boundary checks. After added tests toml-lite 20/20, project-registry 18/20 (2 equivalent), todo 7/20. Surviving faults reported in test/evidence/mutation-2026-12-25.md. | No Snapshot
 - 2026-12-25T03:39:28.793Z | agent:claude | item | A105 =&gt; blocked: fb76574: timing trace and a proposed budget in test/evidence/perf-2026-12-25.md (status median 7.3 s in an empty home, others under 2.3 s). Waiting on the owner to approve the budget. | No Snapshot
+- 2026-12-29T15:10:40.099Z | agent:codex | item | U-68dd226f-3727-4437-b789-8718a2387e81 =&gt; blocked: Full local suite: 613 passed, 2 blocked by Windows PowerShell policy, 16 skipped. Current GitHub CI passed all 15 jobs. | No Snapshot
+- 2026-12-29T15:12:39.598Z | agent:codex | item | A8 =&gt; failed: Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release. | No Snapshot
+- 2026-12-29T15:12:39.598Z | agent:codex | item | A116 =&gt; blocked: Full local suite: 613 passed, 2 blocked by Windows PowerShell policy, 16 skipped. Current GitHub CI passed all 14 jobs. | No Snapshot

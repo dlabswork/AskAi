@@ -1,8 +1,8 @@
 <!-- dlw:prompt-status -->
 # Repository and reference discovery
 
-Prompt: P01; Platform: all; Revision: 48.
-Created: 2026-12-23T17:34:53.755Z; Updated: 2026-12-25T01:01:09.113Z; Last Completed Run: Never.
+Prompt: P01; Platform: all; Revision: 49.
+Created: 2026-12-23T17:34:53.755Z; Updated: 2026-12-29T15:12:39.598Z; Last Completed Run: Never.
 
 Reported checklist only. Workflow verification remains separate. Close an item with dlw mark.
 
@@ -71,12 +71,12 @@ Evidence: test/evidence/dlw-checks-2026-12-24.md (be9c343648be2a774951d1c6e2592b
 
 ### A8 — P01 Repository and reference discovery: [Project Name]
 
-Status: failed; Owner: ai; Updated: 2026-12-24T16:45:13.253Z.
+Status: failed; Owner: ai; Updated: 2026-12-29T15:12:39.598Z.
 
 - G08 One delivery contract: use the shared project layout and document native-tool mappings once in `docs/PROJECT_STRUCTURE.md`. Final named builds/packages go only in `out/&lt;platform&gt;/&lt;version&gt;/` (or the documented native static-export root `out/`); tracked prompt status and categorized human actions in `status/`. Keep framework-required test/source/intermediate paths in place and map them rather than moving them blindly. Maintain a non-secret variable-name/placeholder template at `out/variables.env`; actual local values belong in ignored root `.env` or required native secret files, never distributable output or Git. Keep stable file names, source revision, checksums and release evidence; archive only proven superseded/generated items with a recoverable receipt. Never infer staleness from age alone, scatter final builds, silently overwrite work or create contradictory guides.
 
-Note: Layout, value-free out/variables.env (17 ASKAI_ names added) and ignored .env check out, but release evidence does not: SHA256SUMS.txt at tag v1.3.0 mismatches 4 of 281 files (AGENTS.md, docs/RELEASING.md, test/cli.test.js, test/v54.test.js). Regenerate with node scripts/sums.js before the next tag..
-Evidence: test/evidence/dlw-agent-2026-12-24.md (9e007afa0477242c0362e685951c433b2d69b093c7f5539413a40bddb9c2576e), test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed).
+Note: Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release..
+Evidence: test/evidence/dlw-agent-2026-12-24-checks.cjs (1f4d2bd184a9bdfa25a8ca7e932e1bb712c255f8bd7c340bfe4669f8f009b0ed), test/evidence/dlw-machine-2026-12-29.md (13decd3529e335638633af3d98a57346aa95c3f40eb3e96bad9af72893277653).
 
 ### A9 — P01 Repository and reference discovery: [Project Name]
 
@@ -470,3 +470,4 @@ Evidence: test/evidence/dlw-batch-p01-discovery-2026-12-23T17-40-42-168Z.md (875
 - 2026-12-24T16:45:13.253Z | agent:claude | item | A11 =&gt; done: Producing script tracked beside the evidence; evidence records source and log SHA-256 for the checked working tree. | No Snapshot
 - 2026-12-24T16:45:13.253Z | agent:claude | item | A21 =&gt; done: git diff against baseline b58cfc4 reviewed; fixes and decisions listed separately in evidence; no UI renders changed; project has no lockfile. | No Snapshot
 - 2026-12-25T01:01:09.113Z | agent:claude | item | A5 =&gt; done: Data-loss defects fixed (test/data-safety.test.js; upgrade and rollback from v1.2.1 and v1.3.0 pass). The files listed earlier now use atomic writes; 9c33c6e covers the quota plan file and adds an interrupted-write test. Caches and markers that can be rebuilt are still written directly. | No Snapshot
+- 2026-12-29T15:12:39.598Z | agent:codex | item | A8 =&gt; failed: Current HEAD passes node scripts/sums.js --check (356 files). The published v1.3.0 tag still has the four historical mismatches; do not rewrite the tag. Verify checksums again for the next authorized release. | No Snapshot
